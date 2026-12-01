@@ -9,7 +9,7 @@ import {
   resultCeiling,
 } from '../src/game/engine';
 import { normalize, resolveAnswer } from '../src/game/text';
-import { commonAnswerLabels } from '../src/game/bank/common';
+import { commonAnswerEntries } from '../src/game/bank/common';
 import { CATEGORIES } from '../src/game/categories';
 
 const errors: string[] = [];
@@ -88,11 +88,35 @@ function expectSuggest(id: string, query: string, label: string) {
   }
 }
 
-// Every question accepts about twenty answers: its curated bank plus the
-// common topic pool it falls back to.
+// Every question accepts about forty answers: its curated bank plus the
+// common topic pool it falls back to. Gorillion stays curated-only.
 for (const prompt of PROMPTS) {
-  const total = prompt.answers.length + commonAnswerLabels(prompt).length;
-  if (total < 20) fail(`${prompt.id} only has ${total} possible answers`);
+  const entries = commonAnswerEntries(prompt);
+  const total = prompt.answers.length + entries.length;
+  if (total < 40) fail(`${prompt.id} only has ${total} possible answers`);
+  if (entries.some((entry) => entry.tier === 'gorillion')) {
+    fail(`${prompt.id} gives a pool answer gorillion tier`);
+  }
+  if (entries.length >= 6 && new Set(entries.map((entry) => entry.tier)).size < 2) {
+    fail(`${prompt.id} pool answers use only one tier`);
+  }
+  const bankBest = Math.max(...prompt.answers.map((answer) => TIERS[answer.tier].points));
+  if (entries.some((entry) => TIERS[entry.tier].points > bankBest)) {
+    fail(`${prompt.id} pool answer outscores its curated bank`);
+  }
+}
+
+{
+  const prompt = PROMPTS.find((candidate) => candidate.id === 'forest');
+  const stone = prompt && commonAnswerEntries(prompt).find((entry) => entry.label === 'Stone');
+  if (!prompt || !stone) {
+    fail('forest is missing its Stone pool answer');
+  } else {
+    const result = resolveAnswer(prompt, 'stone');
+    if (result.status !== 'hit' || result.answer.tier !== stone.tier) {
+      fail('stone on forest does not keep its pool tier');
+    }
+  }
 }
 
 // Every label and alternate name must still resolve to its own answer. This

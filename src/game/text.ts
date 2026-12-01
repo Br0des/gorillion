@@ -320,7 +320,7 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
   }
 
   // Common answers from the prompt's topic pool: every question accepts about
-  // twenty answers, and the extra ones are all common Moss-tier picks.
+  // forty answers, and the extra ones span Moss through Rare.
   const bankHit = contained ?? inside;
   if (!bankHit) {
     const common = commonAnswer(prompt, variants);

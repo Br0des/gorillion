@@ -1,14 +1,16 @@
 import type { Answer, Category, Prompt } from '../types';
+import { TIERS, type TierKey } from '../tiers';
 import { looseForms, normalize } from '../text';
 
 /** Every question should accept about this many answers. */
-export const ANSWERS_PER_PROMPT = 20;
+export const ANSWERS_PER_PROMPT = 40;
 
 /**
  * Common answers, grouped by topic. A prompt is topped up from the pool that
  * best matches its own curated answers, so the extra answers are the ones a
- * player would actually think of rather than trivia. They all sit at the Moss
- * tier: accepted, but worth the least.
+ * player would actually think of rather than trivia. Extra answers climb from
+ * Moss to Rare as they get less obvious; Gorillion stays reserved for the
+ * curated bank's single top answer.
  */
 const POOLS: Record<string, string[]> = {
   mapName: [
@@ -16,257 +18,486 @@ const POOLS: Record<string, string[]> = {
     'Beach', 'Metropolis', 'Bayou', 'Mines', 'Arcade', 'Monke Blocks', 'Ghost Reactor',
     'Taiga', 'Swamp', 'Hoverpark', 'Critters', 'Share My Blocks', 'Ranked', 'Space',
     'Good Monke Mall', 'Temple', 'Crawlspace', 'Destinations', 'Nucleus', 'Attic',
-    'Cave Mines', 'Deep Mines', 'Proto Mines', 'Pyramid',
+    'Cave Mines', 'Deep Mines', 'Proto Mines', 'Pyramid', 'A custom map',
+    'A private map', 'A modded map', 'A community map', 'The hub', 'The lobby',
+    'The spawn', 'A minigame map',
   ],
   map: [
     'Tree', 'Rock', 'Stone', 'Grass', 'Stump', 'Wall', 'Treehouse', 'Picnic table', 'Branch',
     'Leaf', 'Bench', 'Mushroom', 'Sign', 'Crystal', 'Water', 'River', 'Waterfall',
     'Lantern', 'Box', 'Zipline', 'Rope', 'Tunnel', 'Bridge', 'Platform', 'Spawn',
     'Secret', 'Elevator', 'Minecart', 'Crate', 'Pillar', 'Fountain', 'Roof', 'Cave',
-    'Cliff', 'Sand', 'Snow',
+    'Cliff', 'Sand', 'Snow', 'Ladder', 'Ramp', 'Slide', 'Ledge', 'Statue', 'Mural',
+    'Fence', 'Gate', 'Window', 'Balcony', 'Tower', 'Windmill', 'Water wheel',
+    'Campfire', 'Tent', 'Flag', 'Checkpoint', 'Finish line', 'Start line', 'Scoreboard',
+    'Button', 'Lever', 'Door', 'Chest', 'Coin', 'Gem', 'Torch', 'Lamp', 'Chair', 'Table',
   ],
   mode: [
     'Tag', 'Infection', 'Huntdown', 'Freeze Tag', 'Ghost Tag', 'Prop Hunt',
     'Super Infection', 'Casual', 'Ranked', 'Monke Ball', 'Paintbrawl', 'Guardian',
     'Ambush', 'Party', 'Custom', 'Minigames', 'Super Casual', 'Hoverboard Racing',
-    'Prop Haunt', 'Speedrun', '1v1',
+    'Prop Haunt', 'Speedrun', '1v1', 'Hide and seek', 'Soccer', 'Basketball', 'Racing',
+    'Obby', 'Parkour', 'Spleef', 'Floor is lava', 'Simon says', 'Musical chairs',
+    'Dodgeball', 'Zombie', 'VIP', 'Capture the flag', 'King of the hill',
+    'Last man standing', 'Team tag', 'Sword fight', 'Boxing', 'Sumo', 'Trivia',
+    'Karaoke', 'Roleplay', 'Chill', 'Warmup', 'Private', 'Public', 'Event', 'Seasonal',
   ],
   rule: [
     'Last one standing', 'No camping', 'No teaming', 'No mods', 'Time limit', 'One life',
     'No grabbing', 'Stay in bounds', 'Tag backs', 'No hiding', 'Sudden death',
     'Random tagger', 'No flying', 'No glitching', 'First to 10', 'No rematches',
     'Friendly fire off', 'Everyone starts', 'Host picks', 'No spawn camping',
+    'No spawn killing', 'No glitch abuse', 'No exploits', 'No hacking', 'No cheating',
+    'No swearing', 'No bullying', 'No spawn trapping', 'No camping the goal',
+    'No hiding the flag', 'No stealing', 'No griefing', 'No building in spawn',
+    'No blocking doors', 'No team killing', 'No quitting', 'No pausing', 'No stalling',
+    'No outside help', 'No alt accounts',
   ],
   queue: [
     'Casual', 'Ranked', 'Competitive', 'Quick match', 'Custom', 'Private', 'Public',
     'Party', 'Solo', 'Duo', 'Squad', '1v1', 'Minigames', 'Event', 'Seasonal',
     'Ranked solo', 'Ranked duo', 'Casual solo', 'Custom lobby', 'Practice',
+    'Ranked party', 'Casual party', 'Custom match', 'Private match', 'Public match',
+    'Solo queue', 'Duo queue', 'Squad queue', 'Ranked queue', 'Casual queue',
+    'Event queue', 'Seasonal queue', 'Minigame queue', 'Practice queue', 'Warmup queue',
+    'Competitive queue', 'Quick play', 'Find match', 'Join friend', 'Invite only',
   ],
   win: [
     'Tag everyone', 'Survive', 'Last one standing', 'Touch the flag', 'Reach the top',
     'Finish first', 'Capture the flag', 'Score the most', 'Do not get tagged',
     'Hide until the timer', 'Complete the course', 'Get the most points',
     'Knock them off', 'Stay on the platform', 'Find the hidden item',
-    'Collect the most', 'Be the last monke', 'Finish the race', 'Hold the point',
-    'Win the 1v1',
+        'Collect the most', 'Be the last monke', 'Finish the race', 'Hold the point', 'Win the 1v1',
+    'Tag the most', 'Survive the longest', 'Reach the goal', 'Score first', 'Score last',
+    'Capture the point', 'Defend the point', 'Find the secret', 'Escape the map',
+    'Defeat the boss', 'Win the race', 'Finish the course', 'Knock everyone off',
+    'Stay on the platform', 'Hold the flag', 'Return the flag', 'Get the highest score',
+    'Complete the objective', 'Be the last one',
   ],
   lose: [
     'Get tagged', 'Fall off', 'Time out', 'Disconnect', 'Get kicked', 'Miss the jump',
     'Get caught', 'Lose the race', 'Get last', 'Break a rule', 'Get infected',
     'Run out of time', 'Fall in the void', 'Get cornered', 'Get eliminated',
     'Get outplayed', 'Team loses', 'Miss the target', 'Get stuck', 'Give up',
+    'Get eliminated first', 'Get tagged out', 'Fall in lava', 'Fall in water',
+    'Miss the platform', 'Hit the wall', 'Get stuck in a tree', 'Get stuck in a wall',
+    'Lag out', 'Crash', 'Run out of lives', 'Get timed out', 'Get disqualified',
+    'Get reported', 'Get banned', 'Get kicked from the lobby', 'Lose your team',
+    'Lose the objective', 'Get spawn trapped', 'Give up early',
   ],
   cosmetic: [
     'Hat', 'Mask', 'Badge', 'Fur', 'Paw', 'Shirt', 'Glasses', 'Wings', 'Tail', 'Horns',
     'Crown', 'Backpack', 'Shoes', 'Gloves', 'Scarf', 'Cape', 'Helmet', 'Trail',
-    'Face paint', 'Skin', 'Bucket hat', 'Propeller hat', 'Hockey mask', 'Earring',
+    'Face paint', 'Skin',     'Bucket hat', 'Propeller hat', 'Hockey mask', 'Earring', 'Necklace', 'Bracelet',
+    'Ring', 'Belt', 'Suspenders', 'Jacket', 'Hoodie', 'Pants', 'Shorts', 'Socks',
+    'Boots', 'Sandals', 'Wig', 'Beard', 'Mustache', 'Monocle', 'Tiara', 'Bandana',
+    'Headband',
   ],
   color: [
     'Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Pink', 'Orange', 'Black', 'White',
     'Gold', 'Silver', 'Neon', 'Holographic', 'Rainbow', 'Brown', 'Gray', 'Cyan',
-    'Lime', 'Magenta', 'Teal',
+    'Lime', 'Magenta', 'Teal', 'Maroon', 'Navy', 'Turquoise', 'Indigo', 'Violet', 'Peach',
+    'Coral', 'Salmon', 'Mint', 'Olive', 'Beige', 'Ivory', 'Charcoal', 'Crimson',
+    'Scarlet', 'Amber', 'Emerald', 'Sapphire', 'Lilac', 'Rose gold',
   ],
   material: [
     'Wood', 'Metal', 'Stone', 'Glass', 'Plastic', 'Fabric', 'Paper', 'Rubber',
     'Concrete', 'Clay', 'Ice', 'Crystal', 'Brick', 'Cloth', 'Leather', 'Foam',
-    'Cardboard', 'Steel', 'Sand', 'Water', 'Snow',
+    'Cardboard', 'Steel', 'Sand', 'Water', 'Snow', 'Gold', 'Silver', 'Copper', 'Iron',
+    'Diamond', 'Ruby', 'Emerald', 'Quartz', 'Marble', 'Granite', 'Obsidian', 'Amber',
+    'Pearl', 'Coral', 'Bamboo', 'Cork', 'Wool', 'Silk', 'Denim',
   ],
   vr: [
     'Headset', 'Controller', 'Trigger', 'Grip', 'Thumbstick', 'Button', 'Battery',
     'Charger', 'Cable', 'Boundary', 'Guardian', 'Strap', 'Lens', 'Foam', 'Trackpad',
-    'Haptics', 'Passthrough', 'Refresh rate', 'Field of view', 'Tracking', 'Quest',
-    'Index', 'PSVR2',
+    'Haptics', 'Passthrough', 'Refresh rate', 'Field of view', 'Tracking',     'Quest', 'Index', 'PSVR2', 'Hand tracking', 'Eye tracking', 'Face tracking',
+    'Inside-out tracking', 'Outside-in tracking', 'Base station', 'Lighthouse', 'Camera',
+    'Sensor', 'Microphone', 'Speaker', 'Headphone jack', 'USB-C', 'Link cable',
+    'Air Link', 'Virtual Desktop', 'SteamVR', 'OpenXR', 'Standalone', 'PCVR',
+    'Mixed reality',
   ],
   movement: [
     'Climb', 'Jump', 'Run', 'Slide', 'Swing', 'Wall run', 'Wall jump', 'Wall boost',
     'Fling', 'Launch', 'Rocket', 'Glide', 'Bounce', 'Chain jump', 'Spring jump',
-    'Zipline', 'Rope', 'Ladder', 'Boost pad', 'Bunny hop', 'Fall', 'Push',
+    'Zipline', 'Rope', 'Ladder', 'Boost pad',     'Bunny hop', 'Fall', 'Push', 'Crouch', 'Prone', 'Dive', 'Roll', 'Dash', 'Sprint',
+    'Strafe', 'Backflip', 'Frontflip', 'Spin', 'Climb up', 'Climb down', 'Ledge grab',
+    'Mantle', 'Vault', 'Zip', 'Grapple', 'Teleport', 'Fly', 'Hover',
   ],
   nature: [
     'Tree', 'Rock', 'Grass', 'Water', 'Flower', 'Mushroom', 'Vine', 'Leaf', 'Branch',
     'Bush', 'Moss', 'Dirt', 'Sand', 'Snow', 'Ice', 'Crystal', 'Log', 'Fern', 'Cactus',
-    'Puddle', 'Rose', 'Daisy', 'Tulip', 'Lily', 'Bird', 'Fish', 'Bug', 'Firefly',
+    'Puddle', 'Rose', 'Daisy', 'Tulip', 'Lily',     'Bird', 'Fish', 'Bug', 'Firefly', 'Boulder', 'Pebble', 'Twig', 'Root', 'Pinecone',
+    'Acorn', 'Berry', 'Fruit', 'Seed', 'Pollen', 'Nectar', 'Honey', 'Web', 'Nest',
+    'Burrow', 'Den', 'Tide', 'Wave', 'Foam', 'Seaweed',
   ],
   sky: [
     'Cloud', 'Sun', 'Moon', 'Star', 'Sky', 'Rainbow', 'Sunset', 'Sunrise', 'Fog',
     'Storm', 'Bird', 'Skybox', 'Planet', 'Aurora', 'Lightning', 'Meteor', 'Balloon',
-    'Plane', 'Kite', 'Haze',
+    'Plane', 'Kite', 'Haze', 'Clouds', 'Clear sky', 'Blue sky', 'Night sky', 'Stars',
+    'Moonlight', 'Sunlight', 'Sunbeams', 'Horizon', 'Mountains', 'Birds', 'Planes',
+    'Helicopter', 'Drone', 'Fireworks', 'Balloons', 'Kites', 'Northern lights',
+    'Shooting star', 'Eclipse',
   ],
   property: [
     'Ice', 'Snow', 'Butter', 'Chocolate', 'Cheese', 'Wax', 'Candle', 'Plastic', 'Metal',
     'Glass', 'Sugar', 'Crayon', 'Glue', 'Soap', 'Rock', 'Ball', 'Trampoline', 'Spring',
-    'Leaf', 'Feather', 'Balloon', 'Bubble', 'Shadow', 'Mirror',
+    'Leaf', 'Feather', 'Balloon', 'Bubble', 'Shadow', 'Mirror', 'Gold', 'Silver',
+    'Copper', 'Iron', 'Steel', 'Lead', 'Tin', 'Aluminum', 'Diamond', 'Ruby', 'Emerald',
+    'Sapphire', 'Pearl', 'Coral', 'Amber', 'Obsidian', 'Granite', 'Marble', 'Quartz',
+    'Slate',
   ],
   sound: [
     'Wind', 'Drip', 'Echo', 'Footsteps', 'Music', 'Laughter', 'Birds', 'Waterfall',
     'Crickets', 'Silence', 'Hum', 'Creak', 'Bang', 'Tag sound', 'Mic feedback',
-    'Screaming', 'Splash', 'Rumble', 'Chime', 'Static',
+    'Screaming', 'Splash', 'Rumble', 'Chime', 'Static', 'Wind chimes', 'Bell', 'Horn',
+    'Whistle', 'Drum', 'Guitar', 'Piano', 'Radio', 'TV', 'Fan', 'Air conditioner',
+    'Clock', 'Alarm', 'Doorbell', 'Phone', 'Notification', 'Typing', 'Click', 'Pop',
+    'Crash', 'Boom',
   ],
   smell: [
     'Pine', 'Rain', 'Mud', 'Smoke', 'Salt', 'Moss', 'Flowers', 'Grass', 'Dirt',
-    'Sweat', 'Rubber', 'Plastic', 'Fire', 'Food', 'Candy', 'Popcorn', 'Sea',
-    'Cave air', 'Fresh air', 'Burning',
+    'Sweat', 'Rubber', 'Plastic', 'Fire', 'Food', 'Candy', 'Popcorn',     'Sea', 'Cave air', 'Fresh air', 'Burning', 'Fresh cut grass', 'Rain on dirt',
+    'Wet dog', 'Old wood', 'Paint', 'Gasoline', 'Bleach', 'Soap', 'Shampoo', 'Perfume',
+    'Cologne', 'Coffee', 'Tea', 'Chocolate', 'Vanilla', 'Cinnamon', 'Mint', 'Lemon',
+    'Orange', 'Bacon', 'Bread', 'Cookies',
   ],
   social: [
     'Wave', 'Jump', 'Climb', 'Chat', 'Emote', 'Trade', 'Dance', 'Run', 'Hide', 'Tag',
     'Kick', 'Mute', 'Report', 'Invite', 'Friend', 'Gift', 'Team', 'Troll', 'Scream',
-    'Laugh', 'Build', 'Explore', 'Chill', 'Race',
+    'Laugh',     'Build', 'Explore', 'Chill', 'Race', 'Party up', 'Add friend', 'Join', 'Leave',
+    'Host', 'Ban', 'Block', 'Share', 'Follow', 'Copy', 'Ignore', 'Help', 'Teach', 'Carry',
+    'Queue together', 'Squad up',
   ],
   reason: [
     'They scream', 'They spam', 'They beg', 'They are toxic', 'They have a bad mic',
     'They are young', 'They are annoying', 'They are loud', 'They are rude',
     'They break rules', 'They scam', 'They are a squeaker', 'They cheat', 'They team',
     'They troll', 'They follow you', 'They copy you', 'They ignore you', 'They are eating',
-    'They beg for shiny rocks',
+    'They beg for shiny rocks', 'They play music', 'They sing', 'They rap', 'They argue',
+    'They rage', 'They cry', 'They cough', 'They breathe heavy', 'They echo',
+    'Their fan is loud', 'Their dog barks', 'Their TV is on', 'They talk over you',
+    'They swear', 'They insult', 'They spam invites', 'They spam friend requests',
+    'They ask for shiny rocks', 'They backseat', 'They fake laugh',
   ],
   place: [
     'The stump', 'Spawn', 'The mall', 'Treehouse', 'The roof', 'Tutorial', 'A zipline',
     'The skybox', 'The beach', 'The caves', 'The arcade', 'The city', 'The canyon',
-    'The basement', 'Space', 'The mines', 'The temple', 'The bayou', 'The forest',
-    'The attic',
+        'The basement', 'Space', 'The mines', 'The temple', 'The bayou', 'The forest', 'The attic',
+    'The rooftop', 'The balcony', 'The tunnel', 'The bridge', 'The platform', 'The hub',
+    'The lobby', 'The shop', 'The arcade', 'The stadium', 'The park', 'The maze',
+        'The tower', 'The castle', 'The house', 'The cave', 'The waterfall', 'The campfire', 'The lookout',
+    'The volcano', 'The glacier', 'The desert', 'The island', 'The treehouse', 'The arena',
   ],
   role: [
     'Squeaker', 'Tryhard', 'Casual', 'Modder', 'Speedrunner', 'Roleplayer', 'Builder',
     'Noob', 'OG', 'Sweat', 'Racer', 'Clipper', 'Streamer', 'YouTuber', 'Host',
-    'Moderator', 'Lurker', 'Veteran', 'Newbie', 'Alt', 'Teammate', 'Rival',
+    'Moderator', 'Lurker', 'Veteran', 'Newbie', 'Alt', 'Teammate', 'Rival', 'Builder',
+    'Explorer', 'Racer', 'Fighter', 'Defender', 'Attacker', 'Healer', 'Support', 'Leader',
+    'Follower', 'Teacher', 'Student', 'Trader', 'Collector', 'Decorator', 'Trickster',
+    'Camper', 'Rusher', 'Scout', 'Organizer',
   ],
   event: [
     'Halloween event', 'Winter event', 'Anniversary', 'Community event', 'Charity event',
     'Tournament', 'Meetup', 'Giveaway', 'Contest', 'Party', 'Update', 'Double XP',
     'Cosmetics drop', 'Dev stream', 'Fan art contest', 'Race night', 'Clan night',
-    'Movie night', 'Hide and seek night', '1v1 tournament',
+    'Movie night', 'Hide and seek night', '1v1 tournament', 'Map release', 'Mode release',
+    'Cosmetic release', 'Season pass', 'Battle pass', 'Daily challenge', 'Weekly challenge',
+    'Community night', 'Dev Q&A', 'Patch stream', 'Art contest', 'Screenshot contest',
+    'Build contest', 'Race tournament', 'Tag tournament', 'Hide and seek event',
+    'Costume contest', 'Secret Santa', 'Birthday event', 'New year event',
+    'Halloween', 'Winter', 'Anniversary', 'Thanksgiving', 'Pride', 'Summer', 'Spring',
   ],
   season: [
     'Halloween', 'Winter', 'Spring', 'Summer', 'Autumn', 'Christmas', 'New Year',
     'Anniversary', 'Valentine\'s', 'Easter', 'Thanksgiving', 'Birthday', 'Spooky season',
-    'Holiday', 'Fall', 'Snow', 'Summer event', 'Winter event', 'Spring event',
-    'Anniversary event',
+    'Holiday',     'Fall', 'Snow', 'Summer event', 'Winter event', 'Spring event', 'Anniversary event',
+    'Summer sale', 'Winter sale', 'Spring sale', 'Fall sale', 'Spooky event',
+    'Holiday event', 'New year event', 'Valentines event', 'Easter event',
+    'Thanksgiving event', 'Birthday event', 'Beach event', 'Snow event', 'Flower event',
+    'Harvest event', 'Festival', 'Carnival', 'Oktoberfest', 'Earth day',
+    'Halloween event', 'Winterfest', 'Summerfest', 'Springfest', 'Harvest festival',
+    'Holiday season', "Valentine's event", 'Easter event', 'Thanksgiving event',
+    'Birthday event', "New Year's event", 'Anniversary sale', 'Beach party', 'Snow day',
+    'Flower festival',
   ],
   skill: [
     'Practice', 'Patience', 'Timing', 'Consistency', 'Focus', 'Discipline', 'Warmup',
     'Route knowledge', 'Movement', 'Landing', 'Recovery', 'Aim', 'Speed', 'Teamwork',
-    'Callouts', 'Sleep', 'Breaks', 'Setting goals', 'Watching clips', 'Reviewing mistakes',
+    'Callouts', 'Sleep', 'Breaks', 'Setting goals',     'Watching clips', 'Reviewing mistakes', 'Reaction time', 'Hand-eye coordination',
+    'Spatial awareness', 'Map awareness', 'Game sense', 'Decision making', 'Confidence',
+    'Mental reset', 'Warmup routine', 'Stretching', 'Hydration', 'Sleep schedule',
+    'Watching replays', 'Taking notes', 'Asking better players', 'Playing ranked',
+    'Playing casually', 'Limiting tilt', 'Setting small goals', 'Tracking progress',
   ],
   play: [
     'Explore', 'Build', 'Race', 'Practice', 'Chill', 'Troll', 'Dance', 'Hide', 'Tag',
     'Speedrun', '1v1', 'Trade', 'Take photos', 'Show off', 'Make friends', 'Minigames',
-    'Roleplay', 'Spectate', 'Warm up', 'Log off',
+    'Roleplay', 'Spectate', 'Warm up', 'Log off', 'Join a lobby', 'Make a lobby',
+    'Invite friends', 'Play with friends', 'Play solo', 'Try a new map',
+    'Try a new mode', 'Do a challenge', 'Speedrun a map', 'Build something',
+    'Explore a map', 'Watch players', 'Chat', 'Emote', 'Afk', 'Host a lobby',
   ],
   dev: [
     'Update', 'Patch notes', 'Hotfix', 'New map', 'New cosmetic', 'New mode', 'Event',
     'Bug fix', 'Balance change', 'Store', 'Bundle', 'Season', 'Anniversary',
-    'Dev stream', 'Discord', 'Playtest', 'Beta', 'Known bug', 'Roadmap', 'Collaboration',
+    'Dev stream', 'Discord', 'Playtest', 'Beta',     'Known bug', 'Roadmap', 'Collaboration', 'Bug report', 'Feedback', 'Suggestion',
+    'Test build', 'Public test', 'Private test', 'Release', 'Launch', 'Delay',
+    'Rollback', 'Server', 'Queue', 'Matchmaking', 'Anti-cheat', 'Report system',
+    'Mod tools', 'Map editor', 'Cosmetic shop', 'Currency', 'Daily challenge',
   ],
   body: [
     'Hands', 'Arms', 'Fingers', 'Palms', 'Knuckles', 'Wrists', 'Elbows', 'Shoulders',
     'Fingertips', 'Thumbs', 'Head', 'Legs', 'Feet', 'Toes', 'Eyes', 'Neck', 'Back',
-    'Knees', 'Chest', 'Hips',
+    'Knees', 'Chest', 'Hips', 'Forehead', 'Cheeks', 'Chin', 'Jaw', 'Ears', 'Nose',
+    'Mouth', 'Teeth', 'Tongue', 'Throat', 'Spine', 'Ribs', 'Stomach', 'Thighs',
+    'Calves', 'Ankles', 'Heels', 'Soles', 'Palms', 'Forearm', 'Upper arm', 'Shin',
+    'Belly', 'Lower back', 'Collarbone', 'Shoulder blades', 'Tailbone',
   ],
   word: [
     'Monke', 'Gtag', 'Tryhard', 'Squeaker', 'Noob', 'Modder', 'OG', 'Sweat',
     'Speedrunner', 'Crasher', 'Tag', 'VR', 'Pro', 'Clips', 'Edits', 'Alt', 'Lobby',
-    'Ranked', 'Cosmetic', 'Shiny rocks',
+    'Ranked', 'Cosmetic', 'Shiny rocks', 'Lobby', 'Party', 'Squad', 'Team', 'Clan',
+    'Guild', 'Server', 'Region', 'Ping', 'Lag', 'FPS', 'Update', 'Patch', 'Event',
+    'Season', 'Store', 'Shop', 'Bundle', 'Crate', 'Token', 'Gorilla', 'Monke',
+    'Tagger', 'Infected', 'Hunted', 'Prop', 'Guardian', 'Paint', 'Brawl', 'Freeze',
+    'Ghost', 'Ambush', 'Sweaty', 'Montage', 'Stream', 'Creator', 'Dev', 'Admin',
+    'Report', 'Mute', 'Kick', 'Ban', 'Friend', 'Invite',
   ],
   flower: [
     'Rose', 'Daisy', 'Tulip', 'Lily', 'Orchid', 'Sunflower', 'Poppy', 'Violet',
     'Lavender', 'Daffodil', 'Carnation', 'Hibiscus', 'Peony', 'Iris', 'Marigold',
-    'Bluebell', 'Jasmine', 'Lotus', 'Clover', 'Fern',
+    'Bluebell', 'Jasmine', 'Lotus', 'Clover', 'Fern', 'Dandelion', 'Buttercup',
+    'Snapdragon', 'Hydrangea', 'Azalea', 'Magnolia', 'Wisteria', 'Begonia', 'Petunia',
+    'Zinnia', 'Primrose', 'Crocus', 'Hyacinth', 'Foxglove', 'Hollyhock', 'Chrysanthemum',
+    'Anemone', 'Cosmos', 'Dahlia', 'Geranium', 'Pansy', 'Sweet pea',
   ],
   weather: [
     'Rain', 'Snow', 'Hail', 'Thunder', 'Lightning', 'Wind', 'Storm', 'Fog', 'Sleet',
     'Drizzle', 'Blizzard', 'Hurricane', 'Tornado', 'Heatwave', 'Frost', 'Mist',
-    'Rainbow', 'Cloudy', 'Sunny', 'Downpour',
+    'Rainbow', 'Cloudy', 'Sunny', 'Downpour', 'Cyclone', 'Typhoon', 'Monsoon', 'Squall',
+    'Gale', 'Dust storm', 'Sandstorm', 'Snowstorm', 'Ice storm', 'Freezing rain',
+    'Hailstorm', 'Thunderstorm', 'Supercell', 'Waterspout', 'Microburst', 'Derecho',
+    'Nor easter', 'Cold front', 'Warm front', 'Overcast', 'Showers', 'Sleet storm',
   ],
   cloud: [
     'Cumulus', 'Stratus', 'Cirrus', 'Storm cloud', 'Fog', 'Contrail', 'Nacreous',
     'Fluffy cloud', 'Wispy cloud', 'Dark cloud', 'Rain cloud', 'Cloud', 'Haze',
     'Mist', 'Altocumulus', 'Sunset cloud', 'Thunderhead', 'Overcast', 'Sky', 'Smoke',
+    'Cirrostratus', 'Cirrocumulus', 'Stratocumulus', 'Cumulonimbus', 'Nimbostratus',
+    'Lenticular', 'Mammatus', 'Wall cloud', 'Shelf cloud', 'Funnel cloud', 'Anvil cloud',
+    'Pileus', 'Kelvin-Helmholtz', 'Noctilucent', 'Polar stratospheric', 'Dust cloud',
+    'Ash cloud', 'Steam', 'Vapor', 'Spray', 'Fog bank', 'Storm front',
   ],
   water: [
     'Water', 'Lake', 'River', 'Pond', 'Ocean', 'Sea', 'Swamp', 'Fountain', 'Waterfall',
     'Pool', 'Puddle', 'Stream', 'Creek', 'Lagoon', 'Bay', 'Well', 'Drain',
-    'Underground lake', 'Flooded tunnel', 'Dock',
+    'Underground lake', 'Flooded tunnel', 'Dock', 'Reservoir', 'Canal', 'Spring',
+    'Geyser', 'Marsh', 'Bog', 'Quarry', 'Harbor', 'Reef', 'Tide pool', 'Whirlpool',
+    'Rapids', 'Delta', 'Estuary', 'Inlet', 'Cove', 'Gulf', 'Channel', 'Moat', 'Basin',
+    'Hot spring', 'Water hole',
   ],
   fall: [
     'Pit', 'Hole', 'Lava', 'Trap', 'Tunnel', 'Void', 'Water', 'Cliff', 'Gap', 'Spikes',
     'Acid', 'Darkness', 'Quicksand', 'Bottomless pit', 'Off the map', 'Trapdoor',
-    'Cave', 'Ravine', 'Chasm', 'The void', 'A steep drop',
+    'Cave', 'Ravine', 'Chasm', 'The void', 'A steep drop', 'A hole in the map',
+    'The skybox', 'A glitch', 'The backrooms', 'A secret room', 'The basement',
+    'A river', 'A lake', 'A pool', 'A waterfall', 'A ditch', 'A crater', 'A volcano',
+    'A swamp', 'A well', 'A mine', 'A canyon', 'A crack', 'A portal', 'A trap pit',
+    'A hidden room',
   ],
   headset: [
     'Quest 2', 'Quest 3', 'Quest Pro', 'Quest 3S', 'Index', 'Rift', 'Vive', 'PCVR',
     'PSVR2', 'Steam Frame', 'Pico', 'WMR', 'Varjo', 'Bigscreen', 'Apple Vision',
     'HTC Vive', 'Oculus', 'Samsung', 'Meta Quest', 'Valve Index', 'Reverb G2', 'Pimax',
-    'Quest 1',
+    'Quest 1', 'Rift S', 'Vive Pro', 'Vive Cosmos', 'Cosmos Elite', 'Focus 3',
+    'Focus Vision', 'Pico 4', 'Pico Neo 3', 'Pico G3', 'PSVR', 'Reverb G1', 'Odyssey',
+    'Odyssey+', 'Samsung HMD', 'Oculus Go', 'Gear VR', 'Cardboard', 'Apple Vision Pro',
+    'Varjo Aero', 'Varjo XR-3', 'Pimax 5K', 'Pimax 8K', 'Pimax Crystal',
+    'Bigscreen Beyond', 'Lynx R1',
   ],
   graphics: [
     'Resolution', 'Shadows', 'Textures', 'Anti-aliasing', 'Render scale', 'Brightness',
     'Effects', 'Refresh rate', 'Field of view', 'FPS', 'Vsync', 'Motion blur', 'Quality',
-    'Low', 'Medium', 'High', 'Ultra', 'Gamma', 'Contrast', 'Sharpness',
+    'Low', 'Medium', 'High', 'Ultra', 'Gamma', 'Contrast', 'Sharpness', 'Bloom',
+    'Ambient occlusion', 'Depth of field', 'Lens flare', 'MSAA', 'FXAA', 'TAA',
+    'Supersampling', 'Upscaling', 'DLSS', 'FSR', 'Ray tracing', 'Tessellation',
+    'Texture filtering', 'Anisotropic filtering', 'LOD distance', 'Draw distance',
+    'Particle quality', 'Water quality', 'Grass quality', 'Shader quality',
+    'Post processing',
   ],
   hand: [
     'Climb', 'Grab', 'Push', 'Slap', 'Wave', 'Point', 'Swing', 'Let go', 'Hold',
     'Throw', 'Pull', 'Punch', 'Clap', 'Reach', 'Touch', 'Grip', 'Catch', 'Drop',
-    'Shake', 'Snap',
+    'Shake', 'Snap', 'High five', 'Fist bump', 'Thumbs up', 'Peace sign', 'Salute',
+    'Knock', 'Tap', 'Pat', 'Rub', 'Squeeze', 'Twist', 'Flip', 'Spin', 'Balance',
+    'Catch a ball', 'Throw a ball', 'Press a button', 'Pull a lever', 'Open a door',
+    'Wave back',
   ],
   leftout: [
     'Do not invite them', 'Change lobbies', 'Mute them', 'Block them',
     'Ignore their invites', 'Exclude them', 'Talk to others', 'Walk away',
     'Leave them behind', 'Turn away', 'Use a private room', 'Not share',
     'Ignore them', 'Whisper', 'Leave them out', 'Make a private lobby', 'Talk over them',
-    'Kick them', 'Laugh at them', 'Form a group',
+    'Kick them', 'Laugh at them', 'Form a group', 'Stop talking when they join',
+    'Make plans without them', 'Hide the lobby', 'Kick them from the party',
+    'Ignore their messages', 'Unfriend them', 'Remove them from the group',
+    'Start a new lobby', 'Pick teams without them', 'Say the lobby is full',
+    'Pretend not to hear them', 'Give short answers', 'Look away', 'Walk off',
+    'Make inside jokes', 'Use a group chat', 'Lock the room', 'Put them on mute',
+    'Leave when they join', 'Say goodbye early',
   ],
   rest: [
     'Log off', 'Take a break', 'Sit down', 'Drink water', 'Go to bed', 'Stretch', 'Rest',
     'Chill', 'Watch videos', 'Scroll Discord', 'Nap', 'Eat', 'Walk around',
     'Take off the headset', 'Play casually', 'Turn down the volume', 'Close your eyes',
-    'Relax', 'Breathe', 'Recharge',
+    'Relax', 'Breathe', 'Recharge', 'Shower', 'Get a snack', 'Lie down',
+    'Listen to music', 'Go outside', 'Sleep', 'Call a friend', 'Watch a movie',
+    'Do homework', 'Touch grass', 'Put on pajamas', 'Brush teeth', 'Dim the lights',
+    'Yawn', 'Stretch your legs', 'Take a nap', 'Rest your eyes', 'Hydrate', 'Meditate',
+    'Do nothing',
   ],
   mindset: [
     'Patience', 'Curiosity', 'Discipline', 'Humility', 'Focus', 'Resilience',
     'Consistency', 'Positivity', 'Confidence', 'Calm', 'Determination', 'Open-mindedness',
     'Perseverance', 'Self-awareness', 'Growth mindset', 'Motivation', 'Gratitude',
-    'Adaptability', 'Optimism', 'Willingness to learn',
+    'Adaptability', 'Optimism', 'Willingness to learn', 'Competitive drive',
+    'Sportsmanship', 'Respect', 'Honesty', 'Accountability', 'Creativity',
+    'Problem-solving', 'Attention to detail', 'Trust', 'Team spirit',
+    'Letting go of mistakes', 'Embracing failure', 'Asking for help', 'Staying present',
+    'Enjoying the process', 'Celebrating progress', 'Avoiding tilt', 'Keeping it fun',
+    'Believing in yourself', 'Patience with yourself',
   ],
   landing: [
     'Feet first', 'Timing', 'Soft knees', 'Aim', 'Speed', 'Recovery', 'Style',
     'Bend your knees', 'Look down', 'Grab the ledge', 'Land on a slope', 'Roll', 'Crouch',
     'Balance', 'Steady hands', 'Slow down', 'Land flat', 'Avoid the void',
-    'Stick the landing', 'Check your height',
+    'Stick the landing', 'Check your height', 'Tuck your legs', 'Spread your arms',
+    'Land on a platform', 'Land on a wall', 'Grip the wall', 'Use your hands',
+    'Lean forward', 'Lean back', 'Absorb the impact', 'Bounce', 'Slide', 'Stop',
+    'Look at the ground', 'Practice', 'Muscle memory', 'Depth perception',
+    'Timing the jump', 'Watch your speed', 'Keep calm', 'Commit',
   ],
   bounce: [
     'Trampoline', 'Mushroom', 'Pillow', 'Balloon', 'Spring', 'Cushion', 'Bounce pad',
     'Ball', 'Jelly', 'Rubber', 'Bed', 'Sofa', 'Cloud', 'Bouncy castle', 'Net', 'Mattress',
-    'Waterbed', 'Beach ball', 'Yoga ball', 'Pogo stick',
+    'Waterbed', 'Beach ball', 'Yoga ball', 'Pogo stick', 'Basketball', 'Soccer ball',
+    'Tennis ball', 'Volleyball', 'Bouncy ball', 'Rubber band', 'Inner tube',
+    'Pool noodle', 'Foam mat', 'Air mattress', 'Hoverboard', 'Pogo', 'Slime', 'Gel',
+    'Ball pit', 'Inflatable', 'Bubble wrap', 'Jello', 'Marshmallow', 'Sponge',
   ],
   post: [
     'It flopped', 'It does bad', 'It leaked a map', 'It was wrong', 'It started drama',
     'It broke a rule', 'You changed your mind', 'It was cringe', 'Someone asked',
     'It was spam', 'It got hate', 'It was off-topic', 'It was a repost', 'Too many comments',
     'It was NSFW', 'It got reported', 'It was outdated', 'It got ratioed', 'It doxxed someone',
-    'You quit',
+    'You quit', 'It was a joke', 'It was fake', 'It was misleading', 'It was rude',
+    'It was a leak', 'It was stolen', 'It was low quality', 'It had bad timing',
+    'It was a duplicate', 'It was too long', 'It was too short', 'It had bad grammar',
+    'It was a rant', 'It was drama bait', 'It was harassment', 'It was a scam',
+    'It was advertising', 'It was political', 'It was irrelevant', 'It was embarrassing',
+    'It was a mistake',
   ],
   melt: [
     'Ice', 'Snow', 'Butter', 'Candle', 'Chocolate', 'Metal', 'Plastic', 'Cheese', 'Wax',
     'Glass', 'Sugar', 'Crayon', 'Glue', 'Soap', 'Ice cream', 'Popsicle', 'Slime', 'Rubber',
-    'Foam', 'Cloud',
+    'Foam', 'Cloud', 'Jelly', 'Gummy', 'Marshmallow', 'Candy', 'Caramel', 'Honey',
+    'Syrup', 'Taffy', 'Gum', 'Chocolate bar', 'Ice cube', 'Snowman', 'Frost', 'Hail',
+    'Lead', 'Tin', 'Aluminum', 'Copper', 'Gold', 'Silver', 'Iron', 'Slush',
   ],
   controller: [
     'Quest 3 controller', 'Quest 2 controller', 'Index controller', 'PSVR2 Sense',
     'Pico controller', 'Knuckles', 'WMR controller', 'Touch controller', 'Vive wand',
     'Pro controller', 'Gamepad', 'Thumbstick', 'Trigger', 'Grip', 'Button', 'Joystick',
-    'Trackpad', 'Battery', 'Strap', 'Sensor',
+    'Trackpad', 'Battery', 'Strap', 'Sensor', 'Oculus Touch', 'Vive controller',
+    'Index Knuckles', 'PS Move', 'PSVR controller', 'Quest controller',
+    'Rift controller', 'Steam Controller', 'Xbox controller', 'PlayStation controller',
+    'Switch controller', 'Joy-Con', 'Switch Pro Controller', 'GameCube controller',
+    'Arcade stick', 'Racing wheel', 'Flight stick', 'VR gloves', 'Hand tracking',
+    'Finger tracking',
   ],
   build: [
     'Monke Blocks', 'Share My Blocks', 'The mall', 'A private room', 'The city',
     'The beach', 'Space', 'Creative', 'Sandbox', 'A flat map', 'The basement',
     'A custom map', 'The hub', 'Spawn', 'A treehouse', 'The arcade', 'A lobby',
-    'Your room', 'The void', 'A platform',
+    'Your room', 'The void', 'A platform', 'The forest', 'The canyon', 'The caves',
+    'The mountains', 'The clouds', 'The mines', 'The temple', 'The bayou', 'The attic',
+    'The rooftop', 'The stadium', 'A skatepark', 'A maze', 'A house', 'A castle',
+    'A bridge', 'A tower', 'A statue', 'A park', 'A course',
+  ],
+  devRole: [
+    'Programmer', 'Artist', 'Designer', 'Community manager', 'Moderator', 'QA tester',
+    'Sound designer', 'Animator', 'Level designer', 'Game designer', 'Producer',
+    'Marketing', 'Support', 'Tester', 'Engineer', 'Writer', 'Composer', 'Social media',
+    'Customer support', 'Community lead', 'Creative director', 'Technical artist',
+    'UI designer', 'UX designer', '3D artist', 'VFX artist', 'Rigger', 'Localization',
+    'Legal', 'Finance', 'HR', 'Intern', 'Volunteer', 'Contractor', 'Founder', 'CEO',
+    'CTO', 'Scrum master', 'Product manager', 'Art director',
+  ],
+  infection: [
+    'Tag', 'Infect', 'Avoid the infected', 'Survive', 'Run', 'Hide',
+    'Last one standing', 'Tag backs', 'No camping', 'One life', 'No hiding',
+    'Stay in bounds', 'No teaming', 'No tagging the infected', 'Infect everyone',
+    'Run away', 'Climb', 'Safe zone', 'Timer', 'Respawn', 'No spawn camping',
+    'No glitching', 'No teaming with infected', 'Touch the infected',
+    'Avoid the tagger', 'Last survivor', 'No rematches', 'Friendly fire off',
+    'Everyone starts', 'Host picks', 'Random tagger', 'Sudden death', 'No mods',
+    'No flying', 'No hiding in spawn',
   ],
   generic: [
     'Player', 'Map', 'Lobby', 'Tree', 'Rock', 'Wall', 'Jump', 'Climb', 'Cosmetic',
     'Mode', 'Tag', 'Friend', 'Music', 'Water', 'Cloud', 'Light', 'Shadow', 'Ball',
     'Box', 'Sign', 'Door', 'Floor', 'Roof', 'Path', 'Bridge', 'Tunnel', 'Cave', 'Sky',
   ],
+};
+
+const RELATED: Record<string, string[]> = {
+  infection: ['rule', 'mode'],
+  season: ['event', 'nature'],
+  event: ['season', 'dev'],
+  role: ['social', 'dev'],
+  place: ['map'],
+  word: ['social'],
+  hands: ['body'],
+  body: ['movement'],
+  hand: ['body', 'movement'],
+  leftout: ['social', 'reason'],
+  rest: ['play', 'social'],
+  mindset: ['skill'],
+  landing: ['movement'],
+  bounce: ['property'],
+  post: ['social'],
+  melt: ['property'],
+  controller: ['vr'],
+  build: ['map', 'place'],
+  reason: ['social'],
+  mode: ['queue', 'rule'],
+  map: ['place', 'nature'],
+  mapName: ['map'],
+  play: ['social'],
+  skill: ['mindset'],
+  social: ['reason', 'play'],
+  dev: ['graphics'],
+  vr: ['controller', 'headset'],
+  movement: ['property', 'body'],
+  cosmetic: ['color', 'material'],
+  nature: ['map', 'weather'],
+  sky: ['weather', 'nature'],
+  property: ['material'],
+  material: ['property'],
+  color: ['cosmetic'],
+  rule: ['mode', 'queue'],
+  queue: ['mode', 'rule'],
+  win: ['mode'],
+  lose: ['mode'],
+  sound: ['nature', 'map'],
+  smell: ['nature'],
+  flower: ['nature'],
+  weather: ['sky'],
+  cloud: ['sky', 'weather'],
+  water: ['nature', 'map'],
+  fall: ['map'],
+  headset: ['vr'],
+  graphics: ['dev'],
 };
 
 const DEFAULT_POOL: Record<Category, string> = {
@@ -283,6 +514,11 @@ const DEFAULT_POOL: Record<Category, string> = {
 };
 
 const KEYWORDS: Array<[RegExp, string]> = [
+  [/\brole on the .* team\b/, 'devRole'],
+  [/\bdev team\b/, 'devRole'],
+  [/\binfection\b/, 'infection'],
+  [/\bevent\b/, 'event'],
+  [/\brole\b/, 'role'],
   [/\bleft out\b/, 'leftout'],
   [/\btired\b/, 'rest'],
   [/\bmindset\b/, 'mindset'],
@@ -346,7 +582,7 @@ function overlapCount(prompt: Prompt, pool: string): number {
   return score;
 }
 
-function pickPool(prompt: Prompt): string[] {
+function pickPoolName(prompt: Prompt): string {
   const fallback = DEFAULT_POOL[prompt.category]!;
   let best = '';
   let bestScore = 0;
@@ -360,16 +596,16 @@ function pickPool(prompt: Prompt): string[] {
   }
   if (bestScore >= 2) {
     for (const [pattern, pool] of KEYWORDS) {
-      if (pattern.test(prompt.text) && overlapCount(prompt, pool) === bestScore) return POOLS[pool]!;
+      if (pattern.test(prompt.text) && overlapCount(prompt, pool) === bestScore) return pool;
     }
-    return POOLS[best]!;
+    return best;
   }
 
   const text = prompt.text.toLowerCase();
   for (const [pattern, name] of KEYWORDS) {
-    if (pattern.test(text)) return POOLS[name]!;
+    if (pattern.test(text)) return name;
   }
-  return POOLS[DEFAULT_POOL[prompt.category]]!;
+  return DEFAULT_POOL[prompt.category]!;
 }
 
 const STOP = new Set([
@@ -377,8 +613,31 @@ const STOP = new Set([
   'you', 'your', 'and', 'or', 'of', 'to', 'in', 'on', 'at', 'for', 'with',
 ]);
 
-/** Common answers this prompt accepts beyond its curated bank. */
-export function commonAnswerLabels(prompt: Prompt): string[] {
+export type CommonEntry = { label: string; tier: TierKey };
+
+/** Lowest first. Gorillion stays reserved for the curated bank. */
+const EXTRA_TIERS: TierKey[] = ['moss', 'clever', 'lobby', 'rare'];
+
+function extraTiers(prompt: Prompt): TierKey[] {
+  const maxPoints = Math.max(
+    0,
+    ...prompt.answers
+      .filter((answer) => answer.tier !== 'gorillion')
+      .map((answer) => TIERS[answer.tier].points),
+  );
+  const allowed = EXTRA_TIERS.filter((tier) => TIERS[tier].points <= maxPoints);
+  return allowed.length > 0 ? allowed : ['moss'];
+}
+
+function tierAt(index: number, total: number, tiers: TierKey[]): TierKey {
+  if (tiers.length === 1) return tiers[0]!;
+  const ratio = total <= 0 ? 0 : index / total;
+  const slot = ratio < 0.6 ? 0 : ratio < 0.85 ? 1 : ratio < 0.95 ? 2 : 3;
+  return tiers[Math.min(slot, tiers.length - 1)]!;
+}
+
+/** Common answers this prompt accepts beyond its curated bank, with tiers. */
+export function commonAnswerEntries(prompt: Prompt): CommonEntry[] {
   const used = new Set<string>();
   for (const answer of prompt.answers) {
     for (const form of formsOf(answer.label)) used.add(form);
@@ -401,47 +660,56 @@ export function commonAnswerLabels(prompt: Prompt): string[] {
     }
   };
 
-  fill(pickPool(prompt));
+  const chosen = pickPoolName(prompt);
+  fill(POOLS[chosen]!);
+  for (const related of RELATED[chosen] ?? []) fill(POOLS[related]!);
   fill(POOLS[DEFAULT_POOL[prompt.category]]!);
   fill(POOLS.generic!);
-  return labels;
+
+  const tiers = extraTiers(prompt);
+  return labels.map((label, index) => ({ label, tier: tierAt(index, labels.length, tiers) }));
 }
 
-type CommonIndex = { labels: string[]; lookup: Map<string, string> };
+export function commonAnswerLabels(prompt: Prompt): string[] {
+  return commonAnswerEntries(prompt).map((entry) => entry.label);
+}
+
+type CommonIndex = { entries: CommonEntry[]; lookup: Map<string, number> };
 const commonIndexCache = new WeakMap<Prompt, CommonIndex>();
 
 function commonIndex(prompt: Prompt): CommonIndex {
   const cached = commonIndexCache.get(prompt);
   if (cached) return cached;
-  const labels = commonAnswerLabels(prompt);
-  const lookup = new Map<string, string>();
-  for (const label of labels) {
-    for (const form of formsOf(label)) if (!lookup.has(form)) lookup.set(form, label);
-  }
-  const index = { labels, lookup };
+  const entries = commonAnswerEntries(prompt);
+  const lookup = new Map<string, number>();
+  entries.forEach((entry, index) => {
+    for (const form of formsOf(entry.label)) if (!lookup.has(form)) lookup.set(form, index);
+  });
+  const index = { entries, lookup };
   commonIndexCache.set(prompt, index);
   return index;
 }
 
-function makeCommon(label: string): Answer {
-  return { key: normalize(label), label, tier: 'moss', alts: [] };
+function makeCommon(entry: CommonEntry): Answer {
+  return { key: normalize(entry.label), label: entry.label, tier: entry.tier, alts: [] };
 }
 
-/** A common, Moss-tier answer from the prompt's topic pool, if the query is one. */
+/** A common answer from the prompt's topic pool, if the query is one. */
 export function commonAnswer(prompt: Prompt, variants: string[]): Answer | null {
-  const { labels, lookup } = commonIndex(prompt);
+  const { entries, lookup } = commonIndex(prompt);
 
   for (const variant of variants) {
-    const label = lookup.get(variant);
-    if (label) return makeCommon(label);
+    const index = lookup.get(variant);
+    if (index !== undefined) return makeCommon(entries[index]!);
   }
 
   // "loud" still finds "They are loud": a keyword inside a longer pool answer.
-  let best = '';
+  let best = -1;
   for (const variant of variants) {
     const tokens = variant.split(' ').filter((token) => !STOP.has(token));
     if (tokens.length === 0 || tokens.length > 3 || variant.length < 4) continue;
-    for (const label of labels) {
+    for (let index = 0; index < entries.length; index += 1) {
+      const label = entries[index]!.label;
       const labelTokens = normalize(label).split(' ');
       if (labelTokens.length <= tokens.length) continue;
       let found = false;
@@ -455,8 +723,8 @@ export function commonAnswer(prompt: Prompt, variants: string[]): Answer | null 
         }
         found = matches;
       }
-      if (found && (!best || label.length < best.length)) best = label;
+      if (found && (best < 0 || label.length < entries[best]!.label.length)) best = index;
     }
   }
-  return best ? makeCommon(best) : null;
+  return best >= 0 ? makeCommon(entries[best]!) : null;
 }
