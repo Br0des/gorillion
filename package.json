@@ -1,0 +1,25 @@
+{
+  "name": "gorillion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Gorillion — the daily climb. A Gorilla Tag daily-answer game.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "check:bank": "esbuild scripts/check-bank.ts --bundle --platform=node --format=esm --outfile=.check/bank.mjs && node .check/bank.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

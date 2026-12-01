@@ -1,0 +1,71 @@
+import type { Prompt } from '../../types';
+import { makeExtra } from './compact';
+
+const q = makeExtra('dev');
+
+/** Dev and history, part two: how the game is built and shipped. */
+export const extraDev: Prompt[] = [
+  q('x-dev-001', 'Name a platform Gorilla Tag is on.', 'Quest:m|SteamVR:l|PSVR2:l|PC:r|PS5:r|Meta:r|Standalone:d'),
+  q('x-dev-002', 'Name a store where you can get Gorilla Tag.', 'Meta Store:m|Steam:l|PlayStation Store:l|Quest Store:r|App Lab:r|SideQuest:d|Microsoft Store:d'),
+  q('x-dev-003', 'Name a type of update.', 'Patch:m|Hotfix:l|Content:l|Seasonal:r|Anniversary:r|Balance:d|Security:d'),
+  q('x-dev-004', 'Name a reason for an update.', 'New map:m|New cosmetic:l|Bug fix:l|Event:r|Console launch:r|Feedback:d|Security:d'),
+  q('x-dev-005', 'Name something an update can add.', 'Map:m|Mode:l|Cosmetic:l|Gadget:r|Feature:r|Event:d|Badge:d'),
+  q('x-dev-006', 'Name something an update can fix.', 'Bug:m|Lag:l|Crash:l|Exploit:r|Typo:r|Balance:d|Tracking:d'),
+  q('x-dev-007', 'Name something an update can break.', 'Mods:m|Maps:l|Cosmetics:l|Saves:r|Tracking:r|Performance:d|UI:d'),
+  q('x-dev-008', 'Name a way the devs communicate.', 'Steam news:m|Discord:l|Twitter:l|TikTok:r|YouTube:r|Blog:d|Patch notes:d'),
+  q('x-dev-009', 'Name a type of dev post.', 'Teaser:m|Patch notes:l|Roadmap:l|Apology:r|Event:r|Contest:d|Survey:d'),
+  q('x-dev-010', 'Name a role on the Gorilla Tag team.', 'Programmer:m|Artist:l|Designer:l|Community manager:r|Moderator:r|QA tester:d|Sound designer:d'),
+
+  q('x-dev-011', 'Name a game mode the devs added.', 'Infection:m|Huntdown:l|Paintbrawl:l|Guardian:r|Freeze Tag:r|Prop Hunt:d|Ghost Tag:d'),
+  q('x-dev-012', 'Name a map the devs added.', 'Beach:m|Metropolis:l|Bayou:l|Mines:r|Arcade:r|Space:d|Good Monke Mall:d'),
+  q('x-dev-013', 'Name a cosmetic the devs added.', 'Monstrous Masquerade:m|Hoverboard skins:l|Football collection:l|Cornucopia badge:r|Space cosmetics:r|Skater cosmetics:d|Pride jacket:d'),
+  q('x-dev-014', 'Name an event the devs run.', 'Halloween:m|Winter:l|Anniversary:l|Thanksgiving:r|Pride:r|Summer:d|Spring:d'),
+  q('x-dev-015', 'Name a holiday the devs celebrate.', 'Halloween:m|Christmas:l|Thanksgiving:l|Valentine\'s:r|New Year:r|Pride:d|Easter:d'),
+  q('x-dev-016', 'Name a community event the devs support.', 'Charity stream:m|Tournament:l|Art contest:l|Build contest:r|Meetup:r|Giveaway:d|Creator Troop:d'),
+  q('x-dev-017', 'Name a monetization method.', 'Cosmetics:m|Bundles:l|Shiny rocks:l|DLC:r|Supporter pack:r|Fan club:d|Event pass:d'),
+  q('x-dev-018', 'Name something you can buy.', 'Cosmetic:m|Bundle:l|Shiny rocks:l|Supporter pack:r|DLC:r|Fan club:d|Event item:d'),
+  q('x-dev-019', 'Name something that is free.', 'Game:m|Update:l|Badge:l|Event item:r|Tutorial:r|Map:d|Mode:d'),
+  q('x-dev-020', 'Name a way to support the devs.', 'Buy shiny rocks:m|Buy a bundle:l|Join the fan club:l|Share the game:r|Make content:r|Report bugs:d|Leave a review:d'),
+
+  q('x-dev-021', 'Name a way the devs support creators.', 'Creator Troop:m|Badges:l|Early access:l|Events:r|Features:r|Promotion:d|Revenue share:d'),
+  q('x-dev-022', 'Name a creator program.', 'Creator Troop:m|Finger Painter:l|Illustrator:l|Partner program:r|Fan club:r|mod.io:d|Event:d'),
+  q('x-dev-023', 'Name a moderation tool.', 'Report:m|Mute:l|Block:l|Kick:r|Ban:r|Vote kick:d|Lobby settings:d'),
+  q('x-dev-024', 'Name a reporting tool.', 'Report button:m|Discord ticket:l|Support email:l|In-game menu:r|Player report:r|Lobby report:d|Bug report:d'),
+  q('x-dev-025', 'Name a safety feature.', 'Mute:m|Block:l|Report:l|Parental controls:r|Age rating:r|Private lobby:d|Chat filter:d'),
+  q('x-dev-026', 'Name a privacy setting.', 'Mic:m|Voice chat:l|Account:l|Parental controls:r|Friend requests:r|Location:d|Name:d'),
+  q('x-dev-027', 'Name a platform feature.', 'Crossplay:m|Cloud save:l|Achievements:l|Friends list:r|Party:r|Voice chat:d|Store:d'),
+  q('x-dev-028', 'Name a performance improvement.', 'Higher FPS:m|Lower latency:l|Better tracking:l|Faster loading:r|Less lag:r|Smaller install:d|Better battery:d'),
+  q('x-dev-029', 'Name a graphics setting.', 'Resolution:m|Shadows:l|Textures:l|Anti-aliasing:r|Render scale:r|Brightness:d|Effects:d'),
+  q('x-dev-030', 'Name a loading screen.', 'Logo:m|Tip:l|Map art:l|Progress bar:r|Spinner:r|Hint:d|Credits:d'),
+
+  q('x-dev-031', 'Name a patch note category.', 'New content:m|Bug fixes:l|Known issues:l|Balance:r|Performance:r|Store:d|Events:d'),
+  q('x-dev-032', 'Name a bug report.', 'Crash:m|Lag:l|Stuck hand:l|Missing cosmetic:r|Broken map:r|Audio bug:d|Login issue:d'),
+  q('x-dev-033', 'Name a test build.', 'Beta:m|PTR:l|Dev build:l|Public test:r|Closed test:r|Hotfix:d|Preview:d'),
+  q('x-dev-034', 'Name a beta feature.', 'Hand tracking:m|New mode:l|New map:l|Crossplay:r|New UI:r|New movement:d|New store:d'),
+  q('x-dev-035', 'Name a removed feature.', 'Old map:m|Old mode:l|Old cosmetic:l|Old UI:r|Old tutorial:r|Old store:d|Old event:d'),
+  q('x-dev-036', 'Name a returning feature.', 'Freeze Tag:m|Ghost Tag:l|Old map:l|Old cosmetic:r|Old event:r|Old mode:d|Old UI:d'),
+  q('x-dev-037', 'Name a delayed feature.', 'New map:m|New mode:l|Console port:l|Cosmetic:r|Event:r|Update:d|Fix:d'),
+  q('x-dev-038', 'Name a leaked feature.', 'New map:m|New mode:l|New cosmetic:l|New gadget:r|New event:r|New platform:d|New UI:d'),
+  q('x-dev-039', 'Name a rumored feature.', 'New map:m|New mode:l|Gorilla Tag 2:l|Console port:r|New cosmetic:r|New gadget:d|New headset:d'),
+  q('x-dev-040', 'Name a requested feature.', 'New map:m|New mode:l|New cosmetic:l|Mod support:r|Crossplay:r|Private servers:d|Better moderation:d'),
+
+  q('x-dev-041', 'Name a controversial change.', 'Cosmetic prices:m|Mods:l|New UI:l|Movement change:r|Map removal:r|Monetization:d|Moderation:d'),
+  q('x-dev-042', 'Name a popular change.', 'New map:m|New mode:l|Free cosmetics:l|Performance:r|Crossplay:r|Hand tracking:d|Events:d'),
+  q('x-dev-043', 'Name a change to the store.', 'New items:m|Rotating stock:l|Bundles:l|Prices:r|Free items:r|Event items:d|Refunds:d'),
+  q('x-dev-044', 'Name a change to cosmetics.', 'New sets:m|New slots:l|New colors:l|New effects:r|New bundles:r|Prices:d|Rarity:d'),
+  q('x-dev-045', 'Name a change to movement.', 'Wall run:m|Glide:l|Hand tracking:l|Speed:r|Jump:r|Physics:d|Gadgets:d'),
+  q('x-dev-046', 'Name a change to a map.', 'New area:m|Removed area:l|New secret:l|New spawn:r|New lighting:r|New sound:d|New ride:d'),
+  q('x-dev-047', 'Name a change to a mode.', 'New rules:m|New map:l|New team size:l|New timer:r|New win condition:r|New queue:d|New rotation:d'),
+  q('x-dev-048', 'Name a change to VR support.', 'New headset:m|Hand tracking:l|Comfort settings:l|Performance:r|PSVR2:r|PCVR:d|Tracking:d'),
+  q('x-dev-049', 'Name a change to the tutorial.', 'New sign:m|New cliff:l|New hint:l|New voice:r|New skip:r|New spawn:d|New reward:d'),
+  q('x-dev-050', 'Name a change to the UI.', 'New menu:m|New store:l|New queue:l|New HUD:r|New buttons:r|New fonts:d|New colors:d'),
+
+  q('x-dev-051', 'Name a change to audio.', 'New music:m|New tag sound:l|New ambience:l|New voice:r|New effects:r|New volume:d|New mic:d'),
+  q('x-dev-052', 'Name an anniversary update.', 'New cosmetic:m|New map:l|New event:l|New badge:r|New bundle:r|New mode:d|New song:d'),
+  q('x-dev-053', 'Name a birthday event.', 'Cake:m|Badge:l|Balloons:l|Party:r|Gift:r|Song:d|Hat:d'),
+  q('x-dev-054', 'Name a roadmap item.', 'New map:m|New mode:l|Crossplay:l|Mod support:r|Console port:r|New cosmetic:d|Better moderation:d'),
+  q('x-dev-055', 'Name a dev blog topic.', 'Update:m|Map:l|Mode:l|Cosmetic:r|Community:r|Roadmap:d|Bug:d'),
+  q('x-dev-056', 'Name a behind-the-scenes topic.', 'Map design:m|Modeling:l|Sound:l|Testing:r|Moderation:r|Marketing:d|Coding:d'),
+  q('x-dev-057', 'Name a way the devs test an update.', 'Beta:m|PTR:l|QA:l|Playtest:r|Community test:r|Internal build:d|Stress test:d'),
+  q('x-dev-058', 'Name a way players give feedback.', 'Discord:m|Reddit:l|Steam:l|Survey:r|Bug report:r|Review:d|Social media:d'),
+];

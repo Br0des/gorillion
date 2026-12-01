@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.check/
+.freebuff/
+*.local
+.DS_Store
