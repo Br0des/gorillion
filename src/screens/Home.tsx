@@ -22,6 +22,7 @@ type HomeProps = {
   run: Run | null;
   best: number;
   streak: number;
+  crowd: number | null;
   appearance: Appearance;
   onStartDaily: () => void;
   onResume: () => void;
@@ -39,6 +40,7 @@ export function Home({
   run,
   best,
   streak,
+  crowd,
   appearance,
   onStartDaily,
   onResume,
@@ -138,6 +140,15 @@ export function Home({
                 <span className="hero__sep" />
                 <span>
                   <strong>{streak}</strong>-day streak
+                </span>
+              </>
+            ) : null}
+            {crowd !== null ? (
+              <>
+                <span className="hero__sep" />
+                <span>
+                  <strong className="num">{crowd.toLocaleString('en-US')}</strong> climbed
+                  today
                 </span>
               </>
             ) : null}

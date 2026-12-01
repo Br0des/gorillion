@@ -31,6 +31,7 @@ import {
   statsOf,
   streakOf,
 } from './game/store';
+import { loadCrowd, recordClimb } from './game/crowd';
 import { MAX_SCORE } from './game/tiers';
 import type { Appearance, Entry, Profile, Result, Run } from './game/types';
 
@@ -74,6 +75,7 @@ export default function App() {
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [viewing, setViewing] = useState<Result | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [crowd, setCrowd] = useState<number | null>(null);
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia('(prefers-color-scheme: dark)').matches,
   );
@@ -103,6 +105,22 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    let alive = true;
+    void loadCrowd().then((count) => {
+      if (alive && count !== null) setCrowd(count);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const countThisClimb = useCallback(() => {
+    void recordClimb().then((count) => {
+      if (count !== null) setCrowd(count);
+    });
+  }, []);
 
   useEffect(() => {
     if (run && run.mode === 'daily' && run.dive !== diveNumberAt()) {
@@ -147,7 +165,8 @@ export default function App() {
     setRun(newRun('daily', current, prompts.map((prompt) => prompt.id)));
     setViewing(null);
     setScreen('play');
-  }, []);
+    countThisClimb();
+  }, [countThisClimb]);
 
   const resume = useCallback(() => {
     setRun((current) => {
@@ -172,7 +191,8 @@ export default function App() {
     setRun(newRun('unlimited', diveNumberAt(), prompts.map((prompt) => prompt.id)));
     setViewing(null);
     setScreen('play');
-  }, []);
+    countThisClimb();
+  }, [countThisClimb]);
 
   const finish = useCallback(
     (entries: Entry[]) => {
@@ -284,6 +304,7 @@ export default function App() {
           run={run}
           best={stats.best}
           streak={streak}
+          crowd={crowd}
           appearance={profile.appearance}
           onStartDaily={startDaily}
           onResume={resume}

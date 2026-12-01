@@ -184,7 +184,7 @@ export const extraCommunity: Prompt[] = [
   q('x-com-155', 'Name a reason to pin a message.', 'It has rules:m|It has a code:l|It has an event:l|It is important:r|It is funny:r|It is a guide:d|It is a warning:d'),
 
   q('x-com-156', 'Name a reason to mute someone in a Gorilla Tag lobby.', 'They scream:m|They spam:l|They beg:l|They are toxic:r|They have a bad mic:r|They are eating:d|They are a squeaker:d|They are young:d'),
-  q('x-com-157', 'Name a reason to unmute someone in a Gorilla Tag lobby.', 'They apologized:m|They are your friend:l|They have info:l|They are funny:r|You need a teammate:r|They fixed their mic:d|You miss them:d'),
+  q('x-com-157', 'Name a reason someone stops talking in a Gorilla Tag lobby.', 'Someone asked:m|They got muted:l|Their family walked in:l|They are eating:r|They are shy:r|They are recording:d|They lost their voice:d'),
   q('x-com-158', 'Name a reason to turn off your mic.', 'Background noise:m|Your family:l|You are eating:l|Battery:r|Privacy:r|You are shy:d|You are muted:d'),
   q('x-com-159', 'Name a reason to turn on your mic.', 'Make friends:m|Call out:l|Coordinate:l|Answer a question:r|Host an event:r|Tell a joke:d|Say hi:d'),
 ];
