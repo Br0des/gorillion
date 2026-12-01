@@ -28,7 +28,7 @@ export const extraDev: Prompt[] = [
   q('x-dev-020', 'Name a way to support the devs.', 'Buy shiny rocks:m|Buy a bundle:l|Join the fan club:l|Share the game:r|Make content:r|Report bugs:d|Leave a review:d'),
 
   q('x-dev-021', 'Name a way the devs support creators.', 'Creator Troop:m|Badges:l|Early access:l|Events:r|Features:r|Promotion:d|Revenue share:d'),
-  q('x-dev-022', 'Name a creator program.', 'Creator Troop:m|Finger Painter:l|Illustrator:l|Partner program:r|Fan club:r|mod.io:d|Event:d'),
+  q('x-dev-022', 'Name a Gorilla Tag creator program.', 'Creator Troop:m|Finger Painter:l|Illustrator:l|Partner program:r|Fan club:r|mod.io:d|Event:d'),
   q('x-dev-023', 'Name a moderation tool.', 'Report:m|Mute:l|Block:l|Kick:r|Ban:r|Vote kick:d|Lobby settings:d'),
   q('x-dev-024', 'Name a reporting tool.', 'Report button:m|Discord ticket:l|Support email:l|In-game menu:r|Player report:r|Lobby report:d|Bug report:d'),
   q('x-dev-025', 'Name a safety feature.', 'Mute:m|Block:l|Report:l|Parental controls:r|Age rating:r|Private lobby:d|Chat filter:d'),
@@ -38,7 +38,7 @@ export const extraDev: Prompt[] = [
   q('x-dev-029', 'Name a graphics setting in Gorilla Tag.', 'Resolution:m|Shadows:l|Textures:l|Anti-aliasing:r|Render scale:r|Brightness:d|Effects:d'),
   q('x-dev-030', 'Name a loading screen.', 'Logo:m|Tip:l|Map art:l|Progress bar:r|Spinner:r|Hint:d|Credits:d'),
 
-  q('x-dev-031', 'Name a patch note category.', 'New content:m|Bug fixes:l|Known issues:l|Balance:r|Performance:r|Store:d|Events:d'),
+  q('x-dev-031', 'Name a category in Gorilla Tag patch notes.', 'New content:m|Bug fixes:l|Known issues:l|Balance:r|Performance:r|Store:d|Events:d'),
   q('x-dev-032', 'Name a bug report.', 'Crash:m|Lag:l|Stuck hand:l|Missing cosmetic:r|Broken map:r|Audio bug:d|Login issue:d'),
   q('x-dev-033', 'Name a test build.', 'Beta:m|PTR:l|Dev build:l|Public test:r|Closed test:r|Hotfix:d|Preview:d'),
   q('x-dev-034', 'Name a beta feature.', 'Hand tracking:m|New mode:l|New map:l|Crossplay:r|New UI:r|New movement:d|New store:d'),
@@ -51,7 +51,7 @@ export const extraDev: Prompt[] = [
 
   q('x-dev-041', 'Name a controversial change.', 'Cosmetic prices:m|Mods:l|New UI:l|Movement change:r|Map removal:r|Monetization:d|Moderation:d'),
   q('x-dev-042', 'Name a popular change.', 'New map:m|New mode:l|Free cosmetics:l|Performance:r|Crossplay:r|Hand tracking:d|Events:d'),
-  q('x-dev-043', 'Name a change to the store.', 'New items:m|Rotating stock:l|Bundles:l|Prices:r|Free items:r|Event items:d|Refunds:d'),
+  q('x-dev-043', 'Name a change to the Gorilla Tag store.', 'New items:m|Rotating stock:l|Bundles:l|Prices:r|Free items:r|Event items:d|Refunds:d'),
   q('x-dev-044', 'Name a change to cosmetics.', 'New sets:m|New slots:l|New colors:l|New effects:r|New bundles:r|Prices:d|Rarity:d'),
   q('x-dev-045', 'Name a change to movement.', 'Wall run:m|Glide:l|Hand tracking:l|Speed:r|Jump:r|Physics:d|Gadgets:d'),
   q('x-dev-046', 'Name a change to a map.', 'New area:m|Removed area:l|New secret:l|New spawn:r|New lighting:r|New sound:d|New ride:d'),
@@ -67,5 +67,5 @@ export const extraDev: Prompt[] = [
   q('x-dev-055', 'Name a dev blog topic.', 'Update:m|Map:l|Mode:l|Cosmetic:r|Community:r|Roadmap:d|Bug:d'),
   q('x-dev-056', 'Name a behind-the-scenes topic.', 'Map design:m|Modeling:l|Sound:l|Testing:r|Moderation:r|Marketing:d|Coding:d'),
   q('x-dev-057', 'Name a way the devs test an update.', 'Beta:m|PTR:l|QA:l|Playtest:r|Community test:r|Internal build:d|Stress test:d'),
-  q('x-dev-058', 'Name a way players give feedback.', 'Discord:m|Reddit:l|Steam:l|Survey:r|Bug report:r|Review:d|Social media:d'),
+  q('x-dev-058', 'Name a way players give Gorilla Tag feedback.', 'Discord:m|Reddit:l|Steam:l|Survey:r|Bug report:r|Review:d|Social media:d'),
 ];

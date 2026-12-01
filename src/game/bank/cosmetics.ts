@@ -48,7 +48,7 @@ export const cosmetics: Prompt[] = [
     a('Reindeer antlers', 'gorillion'),
   ]),
 
-  p('hat', 'Name a kind of hat.', [
+  p('hat', 'Name a kind of cosmetic hat in Gorilla Tag.', [
     a('Top hat', 'moss'),
     a('Party hat', 'lobby'),
     a('Cap', 'lobby'),

@@ -309,7 +309,7 @@ const CORE = [
     a('Crasher', 'gorillion', 'game crasher'),
   ]),
 
-  p('username', 'Name a word you would see in a player’s username.', [
+  p('username', 'Name a word you would see in a Gorilla Tag username.', [
     a('Monke', 'moss', 'monkey'),
     a('Tag', 'moss'),
     a('VR', 'lobby'),
@@ -699,6 +699,23 @@ function capGorillion(prompt: Prompt): Prompt {
   };
 }
 
-export const PROMPTS: Prompt[] = RAW_PROMPTS.map(capGorillion);
+// A few gameplay and community questions read like generic advice without the
+// game's name. Ground those explicitly; everything else already names a map,
+// mode, cosmetic, mechanic or other Gorilla Tag noun.
+const GT_EXPLICIT =
+  /\b(gorilla|monke|tag|map|lobby|stump|cosmetic|shiny|vr|headset|controller|quest|oculus|mode|infection|hunt|freeze|paintbrawl|guardian|ghost|reactor|mine|cave|forest|city|canyon|mountain|cloud|beach|basement|attic|temple|pyramid|nucleus|destination|arcade|mall|spawn|tutorial|zipline|climb|jump|slide|swing|grab|badge|fur|banana|gadget|hoverboard|rank|queue|server|host|clan|modder|squeak|race|build|practice|route|timer|score|team|trick|fall|land|speed|hand)\b/i;
+
+function clarify(prompt: Prompt): Prompt {
+  if (GT_EXPLICIT.test(prompt.text)) return prompt;
+  if (prompt.category === 'community') {
+    return { ...prompt, text: `${prompt.text.replace(/[.?!]$/, '')} in a Gorilla Tag lobby.` };
+  }
+  if (prompt.category === 'skill' || prompt.category === 'movement') {
+    return { ...prompt, text: `${prompt.text.replace(/[.?!]$/, '')} in Gorilla Tag.` };
+  }
+  return prompt;
+}
+
+export const PROMPTS: Prompt[] = RAW_PROMPTS.map(clarify).map(capGorillion);
 export const PROMPT_COUNT = PROMPTS.length;
 

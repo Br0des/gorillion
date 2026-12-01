@@ -81,4 +81,5 @@ export const extraCosmetics: Prompt[] = [
   q('x-cos-074', 'Name a cosmetic that fits a mine.', 'Hard hat:m|Lantern:l|Pickaxe:l|Gloves:r|Boots:r|Miner hat:d|Canary:d'),
   q('x-cos-075', 'Name a cosmetic that fits a lab.', 'Lab coat:m|Goggles:l|Gloves:l|Flask:r|Badge:r|Screen face:d|Antenna:d'),
   q('x-cos-076', 'Name a cosmetic that fits a concert.', 'Headphones:m|Glow sticks:l|Band shirt:l|Sunglasses:r|Guitar:r|Microphone:d|Stage pass:d'),
+
 ];
