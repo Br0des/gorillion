@@ -237,6 +237,26 @@ const POOLS: Record<string, string[]> = {
     'Try a new mode', 'Do a challenge', 'Speedrun a map', 'Build something',
     'Explore a map', 'Watch players', 'Chat', 'Emote', 'Afk', 'Host a lobby',
   ],
+  // Playing with a content creator is a lobby-code question, not a general
+  // "what do you do in Gorilla Tag" question, so it gets its own pool.
+  creator: [
+    'Join their public code', 'Join their private code', 'Join their viewer lobby',
+    'Ask for their join code', 'Wait for the code in chat', 'Join their Discord',
+    'Join their stream lobby', 'Join their fan club', 'Join their clan',
+    'Join their event lobby', 'Join their charity lobby', 'Join a viewer game night',
+    'Play their custom map', 'Play their game mode', 'Play their challenge',
+    'Do a trick they ask for', 'Build with them in Monke Blocks',
+    'Play hide and seek with their viewers', 'Do their Simon says',
+    'Team with them in Tag', '1v1 them in a private lobby', 'Race them on their map',
+    'Speedrun their route', 'Trade cosmetics with them', 'Do a fashion show for them',
+    'Take a photo with them', 'Clip their trick', 'Get in their video',
+    'Get featured in their montage', 'Be a guest in their video',
+    'Donate to get in their lobby', 'Win their giveaway', 'Join their tournament',
+    'Find them in a public lobby', 'Send them your code',
+    'Ask them to join your lobby', 'Ask for a lobby invite', 'Watch their VOD',
+    'Play a mode they are hosting', 'Copy their route', 'Practice with them',
+    'Follow their group in the lobby', 'Join their photo shoot',
+  ],
   dev: [
     'Update', 'Patch notes', 'Hotfix', 'New map', 'New cosmetic', 'New mode', 'Event',
     'Bug fix', 'Balance change', 'Store', 'Bundle', 'Season', 'Anniversary',
@@ -918,6 +938,7 @@ const POOL_BY_PROMPT: Record<string, string> = {
   'x-dev-026': 'privacy',
   'x-play-141': 'stats',
   'private': 'lobbySetting',
+  'x-play-135': 'creator',
   'x-play-157': 'lobbySetting',
   'x-play-159': 'lobbySetting',
   'changed': 'update',
@@ -937,7 +958,7 @@ const POOL_BY_PROMPT: Record<string, string> = {
 // the topic pools' own entries reach them.
 const TOPIC_POOLS = new Set([
   'lobbySetting', 'update', 'shop', 'platform', 'stats', 'make', 'compliment',
-  'privacy', 'devPeople', 'free', 'username', 'mod', 'loading',
+  'privacy', 'devPeople', 'free', 'username', 'mod', 'loading', 'creator',
 ]);
 
 function pickPoolName(prompt: Prompt): string {

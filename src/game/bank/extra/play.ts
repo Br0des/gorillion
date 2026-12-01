@@ -153,7 +153,7 @@ export const extraPlay: Prompt[] = [
   q('x-play-132', 'Name a way to play with a random lobby.', 'Join a queue:m|Pick a mode:l|Follow the host:l|Make friends:r|Team up:r|Watch:r|Leave:d'),
   q('x-play-133', 'Name a way to play with a private lobby.', 'Invite friends:m|Set a code:l|Pick a map:l|Pick a mode:r|Set rules:r|Host a game:r|Lock the room:d'),
   q('x-play-134', 'Name a way to play with a clan.', 'Clan night:m|Clan race:l|Clan build:l|Clan tournament:r|Clan meeting:r|Clan photo:r|Clan war:d'),
-  q('x-play-135', 'Name a way to play with a content creator.', 'Join their lobby:m|Watch their stream:l|Ask for a clip:l|Collaborate:r|Play a challenge:r|Join their Discord:r|Get featured:d'),
+  q('x-play-135', 'Name a way to play with a content creator.', 'Join their public code:m:join a public code,join the public code,public code|Join their private code:l:join a private code,join the private code,private code|Join their lobby:l|Watch their stream:l|Ask for their join code:r:ask for their code,ask for the code|Play their custom map:r|Join their Discord:r|Get in their video:d'),
   q('x-play-136', 'Name a way to play with a new player.', 'Show them the tutorial:m|Give a tour:l|Play tag:l|Teach climbing:r|Protect them:r|Gift them:r|Team:d'),
   q('x-play-137', 'Name a way to play Gorilla Tag with a pro.', 'Watch: m|Ask for tips:l|Challenge them:l|Race them:r|Team with them:r|Copy their route:r|Take notes:d'),
   q('x-play-138', 'Name a way to play with a modder.', 'Ask for mods:m|Ask for cosmetics:l|Join their lobby:l|Watch:r|Take a clip:r|Report them:r|Avoid them:d'),
