@@ -36,7 +36,7 @@ export const extraWorld: Prompt[] = [
   q('x-world-027', 'Name a natural smell you can find in a Gorilla Tag map.', 'Pine:m|Rain:l|Flower:l|Mud:r|Smoke:r|Salt:d|Moss:d'),
   q('x-world-028', 'Name a natural texture you can feel in a Gorilla Tag map.', 'Rough:m|Smooth:l|Soft:l|Spiky:r|Slimy:r|Fuzzy:d|Grainy:d'),
   q('x-world-029', 'Name a natural color you can see in a Gorilla Tag map.', 'Green:m|Blue:l|Brown:l|White:r|Orange:r|Purple:d|Gold:d'),
-  q('x-world-030', 'Name a natural shape you can see in a Gorilla Tag map.', 'Circle:m|Triangle:l|Spiral:l|Hexagon:r|Star:r|Heart:d|Fractal:d'),
+  q('x-world-030', 'Name a shape you can see in a Gorilla Tag map.', 'Circle:m|Triangle:l|Spiral:l|Hexagon:r|Star:r|Heart:d|Fractal:d'),
 
   q('x-world-031', 'Name something made of metal.', 'Ladder:m|Rail:l|Pipe:l|Elevator:r|Minecart:r|Robot:d|Reactor:d'),
   q('x-world-032', 'Name something made of glass in a Gorilla Tag map.', 'Window:m|Bottle:l|Mirror:l|Visor:r|Glass floor:r|Lens:d|Prism:d'),
