@@ -36,7 +36,7 @@ export const extraDev: Prompt[] = [
   q('x-dev-027', 'Name a platform feature.', 'Crossplay:m|Cloud save:l|Achievements:l|Friends list:r|Party:r|Voice chat:d|Store:d'),
   q('x-dev-028', 'Name a performance improvement.', 'Higher FPS:m|Lower latency:l|Better tracking:l|Faster loading:r|Less lag:r|Smaller install:d|Better battery:d'),
   q('x-dev-029', 'Name a graphics setting in Gorilla Tag.', 'Resolution:m|Shadows:l|Textures:l|Anti-aliasing:r|Render scale:r|Brightness:d|Effects:d'),
-  q('x-dev-030', 'Name a loading screen.', 'Logo:m|Tip:l|Map art:l|Progress bar:r|Spinner:r|Hint:d|Credits:d'),
+  q('x-dev-030', 'Name something you see on a Gorilla Tag loading screen.', 'Logo:m|Tip:l|Map art:l|Progress bar:r|Spinner:r|Hint:d|Credits:d'),
 
   q('x-dev-031', 'Name a category in Gorilla Tag patch notes.', 'New content:m|Bug fixes:l|Known issues:l|Balance:r|Performance:r|Store:d|Events:d'),
   q('x-dev-032', 'Name a bug report.', 'Crash:m|Lag:l|Stuck hand:l|Missing cosmetic:r|Broken map:r|Audio bug:d|Login issue:d'),

@@ -253,15 +253,25 @@ const POOLS: Record<string, string[]> = {
     'Calves', 'Ankles', 'Heels', 'Soles', 'Palms', 'Forearm', 'Upper arm', 'Shin',
     'Belly', 'Lower back', 'Collarbone', 'Shoulder blades', 'Tailbone',
   ],
+  // Only slang and player vocabulary belongs here. Ordinary nouns such as
+  // "Team", "Event" or "Store" used to sit in this pool, and because prompts are
+  // matched to a pool by answer overlap, every community question that happened
+  // to share one of them was answered with this grab bag instead of its own
+  // topic. Keep this list to words a player would say and nothing broader.
   word: [
     'Monke', 'Gtag', 'Tryhard', 'Squeaker', 'Noob', 'Modder', 'OG', 'Sweat',
-    'Speedrunner', 'Crasher', 'Tag', 'VR', 'Pro', 'Clips', 'Edits', 'Alt', 'Lobby',
-    'Ranked', 'Cosmetic', 'Shiny rocks', 'Lobby', 'Party', 'Squad', 'Team', 'Clan',
-    'Guild', 'Server', 'Region', 'Ping', 'Lag', 'FPS', 'Update', 'Patch', 'Event',
-    'Season', 'Store', 'Shop', 'Bundle', 'Crate', 'Token', 'Gorilla', 'Monke',
-    'Tagger', 'Infected', 'Hunted', 'Prop', 'Guardian', 'Paint', 'Brawl', 'Freeze',
-    'Ghost', 'Ambush', 'Sweaty', 'Montage', 'Stream', 'Creator', 'Dev', 'Admin',
-    'Report', 'Mute', 'Kick', 'Ban', 'Friend', 'Invite',
+    'Speedrunner', 'Crasher', 'Sweaty', 'Shiny rocks', 'Clips', 'Edits', 'Alt',
+    'Grinding', 'Trolling', 'Smurf', 'Bot', 'Throwing', 'Carried', 'Cracked',
+    'Goated', 'Ratio', 'GG', 'EZ', 'Muted', 'Banned', 'Reported', 'Toxic',
+    'Chill', 'Vibes', 'Ape', 'Banana', 'Tag', 'VR', 'Pro', 'Party', 'Squad',
+    'Clan', 'Aura', 'Gap', 'Clipped',
+  ],
+  username: [
+    'Monke', 'Tag', 'VR', 'Pro', 'Gtag', '123', 'YT', 'Clips', 'Edits', 'Alt',
+    'Tryhard', 'Squeaker', 'Noob', 'Modder', 'OG', 'Sweat', 'Speedrunner', 'Crasher',
+    'Ghost', 'Wolf', 'Dark', 'Fire', 'Ice', 'King', 'Queen', 'Beast', 'Slayer',
+    'Reaper', 'Shadow', 'Frost', 'Blaze', 'Storm', 'Ninja', 'Knight', 'Boss', 'Kid',
+    'Gamer', 'Monkey', 'Ape', 'Banana', 'Cool', 'Epic', 'YT shorts', 'TikTok',
   ],
   flower: [
     'Rose', 'Daisy', 'Tulip', 'Lily', 'Orchid', 'Sunflower', 'Poppy', 'Violet',
@@ -596,10 +606,142 @@ const POOLS: Record<string, string[]> = {
     'Everyone starts', 'Host picks', 'Random tagger', 'Sudden death', 'No mods',
     'No flying', 'No hiding in spawn',
   ],
+  mod: [
+    'Skins', 'Maps', 'Flight', 'God mode', 'Teleporting', 'Long arms', 'Speed',
+    'Weapons', 'New modes', 'Custom menus', 'A mod menu', 'A script', 'A trainer',
+    'Infinite jump', 'No cooldown', 'Custom cosmetics', 'A texture pack',
+    'A sound mod', 'A model swap', 'A map port', 'An admin panel', 'Cosmetic unlocker',
+    'A badge', 'A pet', 'A prop', 'A custom lobby', 'A shader', 'A trail',
+    'A tag effect', 'A spawn point', 'A gravity change', 'A size change',
+    'A speed boost', 'Wall running', 'No clip', 'A jetpack', 'A hitbox change',
+    'Custom music', 'A menu theme', 'Floating platforms',
+  ],
+  loading: [
+    'Logo', 'Tip', 'Map art', 'Progress bar', 'Spinner', 'Hint', 'Credits', 'Artwork',
+    'A quote', 'The dev logo', 'A monke', 'A banana', 'Patch notes', 'A warning',
+    'A percentage', 'A controller icon', 'A loading tip', 'A seasonal splash',
+    'A map name', 'A message', 'A spinning monke', 'A cursor', 'A health warning',
+    'A privacy notice', 'An update note', 'A thumbnail', 'A gradient', 'A skip button',
+    'A progress ring', 'A screenshot', 'A watermark', 'A version number',
+    'A build number', 'A credits scroll', 'A thank you', 'A community post',
+    'A promo for a map', 'A loading bar', 'A sound effect', 'The map name',
+  ],
+  // Topics that used to fall through to `generic` and collect answers that did
+  // not answer the question at all.
+  lobbySetting: [
+    'Mode', 'Map', 'Players', 'Mic', 'Time', 'Region', 'A join code', 'The host',
+    'The timer', 'The rules', 'The score limit', 'Music', 'Voice chat', 'An emote',
+    'A trail', 'Team size', 'Friendly fire', 'Spawn point', 'Respawn time',
+    'Round length', 'Max players', 'Privacy', 'Invite only', 'Difficulty', 'Bots',
+    'Spectators', 'Map rotation', 'Start countdown', 'End condition', 'Gadgets',
+    'Allowed cosmetics', 'Gravity', 'Speed', 'Jump height', 'Warmup', 'Lives',
+    'Host power', 'Kick power', 'The queue', 'Mode rotation', 'The lobby name',
+    'The player limit',
+  ],
+  update: [
+    'A new map', 'A new mode', 'A new cosmetic', 'A gadget', 'A feature', 'An event',
+    'A badge', 'Patch notes', 'A hotfix', 'A bug fix', 'A balance change', 'A season',
+    'A rework', 'A spawn change', 'A UI change', 'A shop item', 'A trail', 'An emote',
+    'Photo mode', 'A leaderboard', 'Trading', 'A new lobby', 'Crossplay',
+    'Hand tracking', 'A physics tweak', 'A price change', 'A map remake', 'A sound',
+    'A texture', 'A player model', 'A hat', 'A mask', 'A fur pattern', 'Voice chat',
+    'A moderation tool', 'A server region', 'A report system', 'A friends list',
+    'Cloud save', 'A tutorial', 'A limited event', 'A collaboration',
+  ],
+  shop: [
+    'A cosmetic', 'A bundle', 'Shiny rocks', 'A hat', 'A mask', 'A fur', 'A badge',
+    'A trail', 'An emote', 'A DLC pack', 'A supporter pack', 'An event pass',
+    'A fan club', 'A crate', 'A token', 'A gift', 'A code', 'A season pass', 'A skin',
+    'A prop', 'A banner', 'A name tag', 'A photo frame', 'A sticker', 'A music track',
+    'A dance', 'A pet', 'A wristband', 'A watch', 'A ring', 'A cape', 'A wings set',
+    'A backpack', 'A shirt', 'Shoes', 'A monocle', 'A crown', 'A party hat',
+    'A seasonal item', 'A bundle deal', 'A limited item', 'A shiny rock pack',
+  ],
+  platform: [
+    'Crossplay', 'Cloud save', 'Achievements', 'Friends list', 'Party', 'Voice chat',
+    'An invite code', 'Private lobby', 'Matchmaking', 'Reporting', 'Muting',
+    'Blocking', 'Leaderboard', 'Store', 'Code redemption', 'Trading', 'Photo mode',
+    'Server regions', 'Ping display', 'Account linking', 'Moderation', 'Player count',
+    'Friend requests', 'Block list', 'Text chat', 'Push to talk', 'Spectator mode',
+    'Replays', 'Cloud sync', 'Anti-cheat', 'Age gate', 'Privacy settings',
+    'Language options', 'Control remapping', 'Tutorial', 'Practice mode',
+    'Ranked queue', 'Custom lobby', 'Cross-platform', 'Season progress',
+    'Friends-only lobbies', 'Reporting a player',
+  ],
+  stats: [
+    'Score', 'Rank', 'Time', 'Name', 'Streak', 'Best', 'Team', 'Points', 'Place',
+    'Map', 'Mode', 'Round', 'Tags', 'Lives', 'Time left', 'Wins', 'Losses', 'Ping',
+    'Player count', 'Objectives', 'Goals', 'Assists', 'Speed', 'Combo', 'Multiplier',
+    'Level', 'Badge', 'Streak record', 'Top score', 'Leaderboard position',
+    'Personal best', 'Rank points', 'Match time', 'Map name', 'Player names',
+    'Team names', 'Score limit', 'Round number', 'The timer', 'The host',
+    'Your best climb',
+  ],
+  make: [
+    'Maps', 'Mods', 'Clips', 'Edits', 'Art', 'Memes', 'A game', 'A skin', 'A texture',
+    'A model', 'A montage', 'A thumbnail', 'A poster', 'A song', 'A remix',
+    'A mod menu', 'A script', 'A filter', 'A Discord server', 'A clan', 'A tournament',
+    'A challenge', 'A route', 'A tutorial', 'A guide', 'A wiki', 'A tool', 'A bot',
+    'A map remake', 'A build', 'A minigame', 'A roleplay', 'An avatar', 'A render',
+    'An animation', 'Fan art', 'A short', 'A compilation', 'A meme edit', 'A fan game',
+    'A costume', 'A badge idea',
+  ],
+  compliment: [
+    'Nice run', 'Good clip', 'Clean', 'Cracked', 'Nice trick', 'GG', 'Insane',
+    'Goated', 'Nice save', 'Nice climb', 'Nice swing', 'Nice wall run', 'Nice tag',
+    'Nice jump', 'Nice slide', 'Nice launch', 'Nice build', 'Nice fit', 'Nice cosmetic',
+    'Nice badge', 'Nice fur', 'Nice name', 'Good game', 'Well played', 'Clip that',
+    'You are cracked', 'That was clean', 'So fast', 'Nice timing', 'Nice recovery',
+    'Nice dodge', 'Respect', 'Big brain', 'Nice one', 'Fair play', 'Nice zip',
+    'Nice route', 'Nice speed', 'Nice hands', 'Clean route', 'Nice landing',
+    'Nice wall boost',
+  ],
+  privacy: [
+    'Mic', 'Voice chat', 'Account', 'Parental controls', 'Friend requests',
+    'Location', 'Name', 'Block list', 'Reporting', 'Age gate', 'Push to talk',
+    'Voice chat volume', 'Who can invite you', 'Who can message you',
+    'Party privacy', 'Lobby privacy', 'Profile visibility', 'Friend list visibility',
+    'Activity status', 'Mute all', 'Mute others', 'Deafen', 'Camera access',
+    'Hand tracking', 'Microphone permission', 'Notifications', 'Data sharing',
+    'Blocked users', 'Remove friend', 'Report history', 'Account email', 'Password',
+    'Two-factor', 'Linked accounts', 'Crossplay setting', 'Region setting',
+    'Language', 'Chat filter', 'Friend approval', 'Invite approval', 'Camera permission',
+    'Voice chat reporting',
+  ],
+  devPeople: [
+    'Another Axiom', 'Lemming', 'Kerestell Smith', 'David Yee', 'The devs', 'The team',
+    'A programmer', 'A 3D artist', 'An animator', 'A sound designer', 'A map designer',
+    'A playtester', 'A QA tester', 'A community manager', 'A moderator', 'A support rep',
+    'The founder', 'The art team', 'The music team', 'The QA team', 'A volunteer mod',
+    'A map creator', 'A content creator', 'A YouTuber', 'A streamer', 'A fan',
+    'A beta tester', 'An artist', 'A writer', 'A physics dev', 'A network dev',
+    'A UI designer', 'A producer', 'A contractor', 'An intern', 'A partner studio',
+    'A collaboration', 'A guest dev', 'The community', 'The publisher',
+    'The support team', 'The moderation team',
+  ],
+  free: [
+    'An update', 'A patch', 'A bug fix', 'The tutorial', 'A new map', 'A badge',
+    'An event', 'A mode', 'A lobby', 'Chat', 'Voice chat', 'A starter cosmetic',
+    'A default hat', 'A daily reward', 'A login reward', 'A code', 'A gift',
+    'A friends list', 'Crossplay', 'Practice mode', 'Unlimited mode', 'Photo mode',
+    'A custom lobby', 'A guest pass', 'A free season', 'A community map',
+    'Modding tools', 'A workshop', 'A clip', 'A stream', 'A guide', 'A wiki',
+    'Discord', 'An emote', 'A default skin', 'A name change', 'A party',
+    'A tournament entry', 'A challenge', 'A shiny rock bundle', 'A trial',
+    'A test build',
+  ],
+  // The last resort pool. These have to be believable answers to almost any
+  // "name something" question about the game, so it holds game nouns and
+  // settings rather than scenery: an update can add a map or a badge, a lobby
+  // can change its timer or its host, and neither answer sounds like filler.
   generic: [
-    'Player', 'Map', 'Lobby', 'Tree', 'Rock', 'Wall', 'Jump', 'Climb', 'Cosmetic',
-    'Mode', 'Tag', 'Friend', 'Music', 'Water', 'Cloud', 'Light', 'Shadow', 'Ball',
-    'Box', 'Sign', 'Door', 'Floor', 'Roof', 'Path', 'Bridge', 'Tunnel', 'Cave', 'Sky',
+    'A new map', 'A new mode', 'A new cosmetic', 'A badge', 'An event', 'An update',
+    'A patch', 'A bug fix', 'A gadget', 'A trail', 'A friend', 'A lobby', 'A team',
+    'A queue', 'A rank', 'A server', 'Chat', 'Voice chat', 'Music', 'An emote',
+    'A shop', 'A bundle', 'Trading', 'Reporting', 'Moderation', 'A season',
+    'A spawn point', 'The host', 'The timer', 'The rules', 'The score', 'A map rotation',
+    'The player count', 'The leaderboard', 'The mic', 'A join code', 'The mode',
+    'The map', 'The price', 'A friend request', 'A challenge', 'A reward',
   ],
 };
 
@@ -755,11 +897,57 @@ function overlapCount(prompt: Prompt, pool: string): number {
   return score;
 }
 
+// Topics whose curated answers overlap several pools equally, so the heuristic
+// used to guess wrong. Pin those by id instead of tuning the guess.
+const POOL_BY_PROMPT: Record<string, string> = {
+  word: 'word',
+  mod: 'mod',
+  argue: 'social',
+  annoy: 'social',
+  'x-com-143': 'reason',
+  'x-skill-044': 'skill',
+  'x-dev-030': 'loading',
+  dev: 'devPeople',
+  username: 'username',
+  make: 'make',
+  compliment: 'compliment',
+  'getcosmetic': 'shop',
+  'x-dev-017': 'shop',
+  'x-dev-018': 'shop',
+  'x-dev-027': 'platform',
+  'x-dev-026': 'privacy',
+  'x-play-141': 'stats',
+  'private': 'lobbySetting',
+  'x-play-157': 'lobbySetting',
+  'x-play-159': 'lobbySetting',
+  'changed': 'update',
+  'removed': 'update',
+  'tease': 'update',
+  'x-dev-005': 'update',
+  'x-dev-055': 'update',
+  'x-dev-019': 'free',
+  'x-play-160': 'update',
+  'x-play-161': 'update',
+  'x-move-106': 'skill',
+  'x-map-019': 'map',
+};
+
+// Topic pools exist to answer one narrow question well, so they must never win
+// the overlap guess for an unrelated prompt. Only the pinned prompts above and
+// the topic pools' own entries reach them.
+const TOPIC_POOLS = new Set([
+  'lobbySetting', 'update', 'shop', 'platform', 'stats', 'make', 'compliment',
+  'privacy', 'devPeople', 'free', 'username', 'mod', 'loading',
+]);
+
 function pickPoolName(prompt: Prompt): string {
+  const pinned = POOL_BY_PROMPT[prompt.id];
+  if (pinned) return pinned;
   const fallback = DEFAULT_POOL[prompt.category]!;
   let best = '';
   let bestScore = 0;
   for (const name of Object.keys(POOLS)) {
+    if (TOPIC_POOLS.has(name)) continue;
     const score = overlapCount(prompt, name);
     const winsTie = score === bestScore && score > 0 && name === fallback && best !== fallback;
     if (score > bestScore || winsTie) {
