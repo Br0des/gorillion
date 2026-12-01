@@ -5,6 +5,7 @@
  */
 
 import type { Answer, Prompt, Resolution } from './types';
+import { commonAnswer } from './bank/common';
 
 export function normalize(raw: string): string {
   return raw
@@ -318,6 +319,14 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
     }
   }
 
+  // Common answers from the prompt's topic pool: every question accepts about
+  // twenty answers, and the extra ones are all common Moss-tier picks.
+  const bankHit = contained ?? inside;
+  if (!bankHit) {
+    const common = commonAnswer(prompt, variants);
+    if (common) return { status: 'hit', answer: common };
+  }
+
   // Spelling. The player still has to send the suggestion themselves. Aliases
   // count too, so "freezetagg" can still find Freeze Tag. When the query has
   // extra words, dropping one is allowed so "forst map" still reaches Forest.
@@ -361,13 +370,12 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
 
   // A near-miss on a longer phrase ("gohst tag") is a better answer than the
   // short word that happened to be contained in the query ("tag").
-  const hitAnswer = contained ?? inside;
   const hitPhrase = contained ? containedPhrase : insidePhrase;
-  if (best && (!hitAnswer || best.phrase.length > hitPhrase.length)) {
+  if (best && (!bankHit || best.phrase.length > hitPhrase.length)) {
     return { status: 'suggest', answer: best.answer, matched: best.phrase };
   }
-  if (hitAnswer) {
-    return { status: 'hit', answer: hitAnswer };
+  if (bankHit) {
+    return { status: 'hit', answer: bankHit };
   }
   return { status: 'miss' };
 }

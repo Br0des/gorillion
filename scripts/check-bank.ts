@@ -9,6 +9,7 @@ import {
   resultCeiling,
 } from '../src/game/engine';
 import { normalize, resolveAnswer } from '../src/game/text';
+import { commonAnswerLabels } from '../src/game/bank/common';
 import { CATEGORIES } from '../src/game/categories';
 
 const errors: string[] = [];
@@ -85,6 +86,13 @@ function expectSuggest(id: string, query: string, label: string) {
       }, expected suggestion ${label}`,
     );
   }
+}
+
+// Every question accepts about twenty answers: its curated bank plus the
+// common topic pool it falls back to.
+for (const prompt of PROMPTS) {
+  const total = prompt.answers.length + commonAnswerLabels(prompt).length;
+  if (total < 20) fail(`${prompt.id} only has ${total} possible answers`);
 }
 
 // Every label and alternate name must still resolve to its own answer. This
@@ -208,6 +216,9 @@ expectHit('x-com-087', 'change your outfit', 'Change your outfit');
 expectHit('x-com-130', 'they scam', 'They scam');
 expectHit('x-com-146', 'they said sorry', 'They said sorry');
 expectHit('x-com-156', 'they are young', 'They are young');
+expectHit('forest', 'stone', 'Stone');
+expectHit('x-com-154', 'it was spam', 'It was spam');
+expectHit('x-com-156', 'loud', 'They are loud');
 expectHit('move', 'fly', 'Glide');
 expectHit('move', 'flying', 'Glide');
 
