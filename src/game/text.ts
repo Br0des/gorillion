@@ -263,6 +263,36 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
     }
   }
 
+  // A Gorilla Tag keyword inside a longer answer ("squeaker" in "They are a
+  // squeaker", "shiny rocks" in "They beg for shiny rocks") should score, not
+  // be rejected for not matching the whole sentence.
+  let inside: Answer | null = null;
+  let insidePhrase = '';
+  for (const candidateQuery of variants) {
+    const queryTokens = candidateQuery.split(' ');
+    if (queryTokens.length === 0 || queryTokens.length > 3) continue;
+    if (candidateQuery.length < 4) continue;
+    for (const [phrase, answer] of index) {
+      const phraseTokens = phrase.split(' ');
+      if (phraseTokens.length <= queryTokens.length) continue;
+      let found = false;
+      for (let start = 0; start + queryTokens.length <= phraseTokens.length && !found; start += 1) {
+        let matches = true;
+        for (let offset = 0; offset < queryTokens.length; offset += 1) {
+          if (phraseTokens[start + offset] !== queryTokens[offset]) {
+            matches = false;
+            break;
+          }
+        }
+        found = matches;
+      }
+      if (found && (!inside || phrase.length < insidePhrase.length)) {
+        inside = answer;
+        insidePhrase = phrase;
+      }
+    }
+  }
+
   // Spelling. The player still has to send the suggestion themselves. Aliases
   // count too, so "freezetagg" can still find Freeze Tag. When the query has
   // extra words, dropping one is allowed so "forst map" still reaches Forest.
@@ -306,11 +336,13 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
 
   // A near-miss on a longer phrase ("gohst tag") is a better answer than the
   // short word that happened to be contained in the query ("tag").
-  if (best && (!contained || best.phrase.length > containedPhrase.length)) {
+  const hitAnswer = contained ?? inside;
+  const hitPhrase = contained ? containedPhrase : insidePhrase;
+  if (best && (!hitAnswer || best.phrase.length > hitPhrase.length)) {
     return { status: 'suggest', answer: best.answer, matched: best.phrase };
   }
-  if (contained) {
-    return { status: 'hit', answer: contained };
+  if (hitAnswer) {
+    return { status: 'hit', answer: hitAnswer };
   }
   return { status: 'miss' };
 }

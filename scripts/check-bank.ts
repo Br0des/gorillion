@@ -194,7 +194,11 @@ expectSuggest('mode', 'super infektion', 'Super Infection');
 expectSuggest('controller', 'quest 2 controllerr', 'Quest 2 controller');
 expectHit('speed', 'boost', 'Wall boost');
 expectHit('move', 'boost', 'Wall boost');
-expectHit('move', 'boost', 'Wall boost');
+expectHit('x-com-156', 'squeaker', 'They are a squeaker');
+expectHit('x-com-130', 'shiny rocks', 'They beg for shiny rocks');
+expectHit('x-com-070', 'private lobby', 'A private lobby');
+expectHit('x-world-059', 'swamp', 'Swamp');
+expectHit('x-world-124', 'void', 'Void');
 expectHit('move', 'fly', 'Glide');
 expectHit('move', 'flying', 'Glide');
 

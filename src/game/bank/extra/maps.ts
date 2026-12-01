@@ -137,7 +137,7 @@ export const extraMaps: Prompt[] = [
   q('x-map-118', 'Name something you can press in a map.', 'Button:m|Lever:l|Switch:l|Keypad:r|Bell:r|Piano key:d|Elevator call:d'),
   q('x-map-119', 'Name something you can read in a map.', 'Sign:m|Poster:l|Billboard:l|Book:r|Screen:r|Scoreboard:d|Graffiti:d'),
   q('x-map-120', 'Name something you can sit on in a map.', 'Bench:m|Couch:l|Stump:l|Chair:r|Ledge:r|Rock:d|Bean bag:d'),
-  q('x-map-121', 'Name something you can swim in.', 'Water:m|Lake:l|River:l|Pool:r|Ocean:r|Swamp:d|Fountain:g'),
-  q('x-map-122', 'Name something you can fall into.', 'Pit:m|Water:l|Void:l|Hole:r|Lava:r|Trap:d|Tunnel:d'),
+  q('x-map-121', 'Name somewhere you can swim in Gorilla Tag.', 'Water:m|Lake:l|River:l|Pool:r|Ocean:r|Swamp:d|Fountain:g'),
+  q('x-map-122', 'Name something you can fall into in Gorilla Tag.', 'Pit:m|Water:l|Void:l|Hole:r|Lava:r|Trap:d|Tunnel:d'),
   q('x-map-123', 'Name something you can climb to the top of.', 'Tree:m|Mountain:l|Tower:l|Skyscraper:r|Statue:r|Temple:d|Reactor:g'),
 ];
