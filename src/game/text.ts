@@ -32,9 +32,34 @@ function singularWord(word: string): string {
  * "running" is "run", "sliding" is "slide". Every plausible base is kept so
  * the index and the query meet on whichever spelling the bank uses.
  */
+/** Words that change tense without -ed, so "did" and "does" still meet. */
+const IRREGULAR: Record<string, string[]> = {
+  does: ['do'],
+  did: ['do'],
+  doing: ['do'],
+  done: ['do'],
+  goes: ['go'],
+  went: ['go'],
+  gone: ['go'],
+  has: ['have'],
+  had: ['have'],
+  is: ['be'],
+  are: ['be'],
+  was: ['be'],
+  were: ['be'],
+};
+
 function wordForms(word: string): string[] {
   const forms = new Set<string>([word, singularWord(word)]);
+  for (const irregular of IRREGULAR[word] ?? []) forms.add(irregular);
   for (const base of [...forms]) {
+    // "flopped" and "flops" both meet "flop".
+    if (base.length > 4 && base.endsWith('ed')) {
+      const stem = base.slice(0, -2);
+      forms.add(stem);
+      forms.add(`${stem}e`);
+      if (/([bdfgklmnprstvz])\1$/.test(stem)) forms.add(stem.slice(0, -1));
+    }
     if (base.length <= 5 || !base.endsWith('ing')) continue;
     const stem = base.slice(0, -3);
     forms.add(stem);

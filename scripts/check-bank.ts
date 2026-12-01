@@ -199,6 +199,15 @@ expectHit('x-com-130', 'shiny rocks', 'They beg for shiny rocks');
 expectHit('x-com-070', 'private lobby', 'A private lobby');
 expectHit('x-world-059', 'swamp', 'Swamp');
 expectHit('x-world-124', 'void', 'Void');
+expectHit('x-com-154', 'it flops', 'It flopped');
+expectHit('x-com-154', 'it flopped', 'It flopped');
+expectHit('x-com-154', 'does bad', 'It does bad');
+expectHit('x-com-154', 'it does bad', 'It does bad');
+expectHit('x-com-070', 'make a group', 'Make a group');
+expectHit('x-com-087', 'change your outfit', 'Change your outfit');
+expectHit('x-com-130', 'they scam', 'They scam');
+expectHit('x-com-146', 'they said sorry', 'They said sorry');
+expectHit('x-com-156', 'they are young', 'They are young');
 expectHit('move', 'fly', 'Glide');
 expectHit('move', 'flying', 'Glide');
 
