@@ -105,10 +105,10 @@ const CORE = [
     a('Slide', 'rare'),
     a('Launch', 'rare'),
     a('Wall run', 'rare', 'wallrun', 'wall running'),
-    a('Glide', 'deepcut'),
+    a('Glide', 'deepcut', 'fly', 'flying'),
     a('Rocket', 'deepcut'),
     a('Fling', 'deepcut'),
-    a('Wall boost', 'gorillion'),
+    a('Wall boost', 'gorillion', 'boost'),
     a('Spring jump', 'deepcut'),
   ]),
 

@@ -13,6 +13,7 @@ export const movement: Prompt[] = [
     a('Bounce', 'rare'),
     a('Fling', 'deepcut'),
     a('Rocket', 'deepcut'),
+    a('Wall boost', 'deepcut', 'boost'),
     a('Chain jump', 'gorillion'),
   ]),
 

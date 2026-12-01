@@ -27,35 +27,80 @@ function singularWord(word: string): string {
   return word;
 }
 
-/** Plurals score the same as the singular, per the rules. */
-export function loose(raw: string): string {
-  return raw
-    .split(' ')
-    .map(singularWord)
-    .join(' ');
+/**
+ * Verb forms score the same as their base word: "climbing" is "climb",
+ * "running" is "run", "sliding" is "slide". Every plausible base is kept so
+ * the index and the query meet on whichever spelling the bank uses.
+ */
+function wordForms(word: string): string[] {
+  const forms = new Set<string>([word, singularWord(word)]);
+  for (const base of [...forms]) {
+    if (base.length <= 5 || !base.endsWith('ing')) continue;
+    const stem = base.slice(0, -3);
+    forms.add(stem);
+    forms.add(`${stem}e`);
+    if (/([bdfgklmnprstvz])\1$/.test(stem)) forms.add(stem.slice(0, -1));
+  }
+  return [...forms];
+}
+
+/** Every loose spelling of a phrase, capped so long queries stay cheap. */
+export function looseForms(raw: string): string[] {
+  let results = [''];
+  for (const word of raw.split(' ')) {
+    const next: string[] = [];
+    for (const prefix of results) {
+      for (const form of wordForms(word)) next.push(prefix ? `${prefix} ${form}` : form);
+    }
+    results = next.slice(0, 16);
+  }
+  return [...new Set(results)];
+}
+
+/** Comparison key with spaces removed, for "quest3 controller" style joins. */
+function squash(text: string): string {
+  return text.replace(/ /g, '');
+}
+
+/**
+ * Index keys for one answer form: loose word forms plus the space-free spelling
+ * when it is long enough to be unambiguous.
+ */
+function keysFor(raw: string): string[] {
+  const keys = new Set<string>();
+  for (const form of looseForms(raw)) {
+    keys.add(form);
+    const joined = squash(form);
+    if (form.includes(' ') && joined.length >= 8) keys.add(joined);
+  }
+  return [...keys];
 }
 
 function distance(a: string, b: string, cap: number): number {
   if (a === b) return 0;
   if (Math.abs(a.length - b.length) > cap) return cap + 1;
 
+  let prevPrev: number[] = [];
   let prev = new Array<number>(b.length + 1);
-  let cur = new Array<number>(b.length + 1);
   for (let j = 0; j <= b.length; j += 1) prev[j] = j;
 
   for (let i = 1; i <= a.length; i += 1) {
+    const cur = new Array<number>(b.length + 1);
     cur[0] = i;
-    let rowMin = cur[0]!;
+    let rowMin = i;
     for (let j = 1; j <= b.length; j += 1) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      const value = Math.min(prev[j]! + 1, cur[j - 1]! + 1, prev[j - 1]! + cost);
+      let value = Math.min(prev[j]! + 1, cur[j - 1]! + 1, prev[j - 1]! + cost);
+      // A swapped pair ("gohst") is one mistake, not two.
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        value = Math.min(value, prevPrev[j - 2]! + 1);
+      }
       cur[j] = value;
       if (value < rowMin) rowMin = value;
     }
     if (rowMin > cap) return cap + 1;
-    const swap = prev;
+    prevPrev = prev;
     prev = cur;
-    cur = swap;
   }
 
   return prev[b.length]!;
@@ -153,9 +198,10 @@ export function indexFor(prompt: Prompt): PromptIndex {
     const forms = [answer.label, ...answer.alts];
     for (const form of forms) {
       const key = normalize(form);
-      if (key && !index.has(key)) index.set(key, answer);
-      const looseKey = loose(key);
-      if (looseKey && !index.has(looseKey)) index.set(looseKey, answer);
+      if (!key) continue;
+      for (const candidate of keysFor(key)) {
+        if (candidate && !index.has(candidate)) index.set(candidate, answer);
+      }
     }
   }
   indexCache.set(prompt, index);
@@ -173,21 +219,26 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
   if (!query) return { status: 'miss' };
 
   const index = indexFor(prompt);
-  const queries = [
-    query,
-    ...(QUERY_ALIASES[query] ?? []).map((alias) => normalize(alias)),
-  ];
+  const queries = new Set<string>([query]);
+  for (const alias of QUERY_ALIASES[query] ?? []) queries.add(normalize(alias));
 
+  // Every loose spelling of the query, so "climbing" finds Climb and
+  // "quest3controller" finds "quest 3 controller".
+  const variants: string[] = [];
   for (const candidateQuery of queries) {
-    const exact = index.get(candidateQuery) ?? index.get(loose(candidateQuery));
+    for (const form of looseForms(candidateQuery)) variants.push(form);
+  }
+
+  for (const candidateQuery of variants) {
+    const exact = index.get(candidateQuery) ?? index.get(squash(candidateQuery));
     if (exact) return { status: 'hit', answer: exact };
   }
 
   // "the forest map" should still score Forest, but "treehousez" must not
   // score Tree — so the match has to sit on whole-word boundaries.
   let contained: Answer | null = null;
-  let containedLength = 0;
-  for (const candidateQuery of queries) {
+  let containedPhrase = '';
+  for (const candidateQuery of variants) {
     const queryTokens = candidateQuery.split(' ');
     for (const [phrase, answer] of index) {
       const phraseTokens = phrase.split(' ');
@@ -205,40 +256,61 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
       }
       // Prefer the longest phrase, not merely the one with the most words:
       // "index controller" should beat "index" for the same query.
-      if (found && phrase.length > containedLength) {
+      if (found && phrase.length > containedPhrase.length) {
         contained = answer;
-        containedLength = phrase.length;
+        containedPhrase = phrase;
       }
     }
-  }
-  if (contained) {
-    return { status: 'hit', answer: contained };
   }
 
   // Spelling. The player still has to send the suggestion themselves. Aliases
-  // count too, so "freezetagg" can still find Freeze Tag.
+  // count too, so "freezetagg" can still find Freeze Tag. When the query has
+  // extra words, dropping one is allowed so "forst map" still reaches Forest.
   let best: { answer: Answer; phrase: string } | null = null;
-  let bestDistance = Number.POSITIVE_INFINITY;
+  let bestScore = Number.POSITIVE_INFINITY;
 
-  for (const candidateQuery of queries) {
-    const looseQuery = loose(candidateQuery);
+  // Match the whole query first. Dropping a word costs one point, so a clean
+  // one-edit match on the full query ("ghost tagg") always beats a one-edit
+  // match on a fragment ("tagg" → Tag). On a tie, the longer phrase wins.
+  const fuzzyQueries: Array<{ text: string; dropped: number }> = variants.map((text) => ({
+    text,
+    dropped: 0,
+  }));
+  for (const candidateQuery of variants) {
+    const tokens = candidateQuery.split(' ');
+    if (tokens.length < 2 || tokens.length > 5) continue;
+    for (let drop = 0; drop < tokens.length; drop += 1) {
+      const subset = tokens.filter((_, index) => index !== drop).join(' ');
+      if (subset.length >= 4) fuzzyQueries.push({ text: subset, dropped: 1 });
+    }
+  }
+
+  for (const { text: candidateQuery, dropped } of fuzzyQueries) {
+    if (!candidateQuery) continue;
     for (const [phrase, answer] of index) {
-      for (const candidate of new Set([phrase, loose(phrase)])) {
-        const cap = suggestionThreshold(candidate.length);
-        const d = distance(looseQuery, candidate, cap);
-        if (d > cap) continue;
-        if (d === 0) continue;
-        if (candidate[0] !== looseQuery[0] && d > 1) continue;
-        if (d < bestDistance || (d === bestDistance && phrase.length < (best?.phrase.length ?? 99))) {
-          best = { answer, phrase };
-          bestDistance = d;
-        }
+      const cap = suggestionThreshold(phrase.length);
+      const d = distance(candidateQuery, phrase, cap);
+      if (d > cap) continue;
+      if (d === 0) continue;
+      if (phrase[0] !== candidateQuery[0] && d > 1) continue;
+      const score = d + dropped;
+      if (
+        score < bestScore ||
+        (score === bestScore && phrase.length > (best?.phrase.length ?? 0))
+      ) {
+        best = { answer, phrase };
+        bestScore = score;
       }
     }
   }
 
-  if (best) {
+  // A near-miss on a longer phrase ("gohst tag") is a better answer than the
+  // short word that happened to be contained in the query ("tag").
+  if (best && (!contained || best.phrase.length > containedPhrase.length)) {
     return { status: 'suggest', answer: best.answer, matched: best.phrase };
+  }
+  if (contained) {
+    return { status: 'hit', answer: contained };
   }
   return { status: 'miss' };
 }

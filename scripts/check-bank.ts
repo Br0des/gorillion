@@ -87,6 +87,23 @@ function expectSuggest(id: string, query: string, label: string) {
   }
 }
 
+// Every label and alternate name must still resolve to its own answer. This
+// catches a new alias, stem or space-free key hijacking another answer.
+for (const prompt of PROMPTS) {
+  for (const answer of prompt.answers) {
+    for (const form of [answer.label, ...answer.alts]) {
+      const result = resolveAnswer(prompt, form);
+      if (result.status !== 'hit' || result.answer.label !== answer.label) {
+        fail(
+          `${prompt.id} "${form}" -> ${result.status}${
+            result.status === 'hit' ? ` ${result.answer.label}` : ''
+          }, expected ${answer.label}`,
+        );
+      }
+    }
+  }
+}
+
 // Gorilla Tag shorthand that used to fall through the bank.
 expectHit('map', 'caves map', 'Caves');
 expectHit('map', 'the forest', 'Forest');
@@ -147,8 +164,39 @@ expectHit('rocks', 'Fur', 'Fur');
 expectHit('rocks', 'Paw', 'Paw');
 expectHit('rocks', 'Skin', 'Skin');
 expectHit('x-vr-011', 'valve index', 'Index controller');
+expectHit('move', 'climbing', 'Climb');
+expectHit('move', 'jumping', 'Jump');
+expectHit('move', 'running', 'Run');
+expectHit('move', 'falling', 'Fall');
+expectHit('move', 'swinging', 'Swing');
+expectHit('move', 'sliding', 'Slide');
+expectHit('move', 'gliding', 'Glide');
+expectHit('move', 'wall running', 'Wall run');
+expectHit('move', 'wallrunning', 'Wall run');
+expectHit('speed', 'wall boost', 'Wall boost');
+expectHit('speed', 'wall boosting', 'Wall boost');
+expectHit('speed', 'wall boost trick', 'Wall boost');
+expectHit('route', 'ziplining', 'Zipline');
+expectHit('hand', 'grabbing', 'Grab');
+expectHit('slow', 'lagging', 'Lag');
+expectHit('controller', 'quest3 controller', 'Quest 3 controller');
+expectHit('controller', 'psvr2sense', 'PSVR2 Sense');
 expectSuggest('map', 'forst', 'Forest');
+expectSuggest('map', 'forst map', 'Forest');
 expectSuggest('mode', 'freezetagg', 'Freeze Tag');
+expectSuggest('mode', 'gohst tag', 'Ghost Tag');
+expectSuggest('mode', 'ghsot tag', 'Ghost Tag');
+expectSuggest('move', 'sprin jump', 'Spring jump');
+expectSuggest('move', 'wall boostt', 'Wall boost');
+expectSuggest('mode', 'ghost tagg', 'Ghost Tag');
+expectSuggest('mode', 'freeze tagg', 'Freeze Tag');
+expectSuggest('mode', 'super infektion', 'Super Infection');
+expectSuggest('controller', 'quest 2 controllerr', 'Quest 2 controller');
+expectHit('speed', 'boost', 'Wall boost');
+expectHit('move', 'boost', 'Wall boost');
+expectHit('move', 'boost', 'Wall boost');
+expectHit('move', 'fly', 'Glide');
+expectHit('move', 'flying', 'Glide');
 
 let totalAnswers = 0;
 let gorillionAnswers = 0;

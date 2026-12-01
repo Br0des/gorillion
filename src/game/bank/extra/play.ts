@@ -36,7 +36,7 @@ export const extraPlay: Prompt[] = [
   q('x-play-027', 'Name something you do during a clan night.', 'Scrim:m|Build:l|Race:l|Voice chat:r|Plan:r|Take photos:d|Recruit:d'),
   q('x-play-028', 'Name something you do when your headset dies mid-match.', 'Recharge:m|Swap batteries:l|Find a cable:l|Complain:r|Wait:r|Quit:d|Borrow a headset:d'),
   q('x-play-029', 'Name something you do when matchmaking breaks.', 'Check the news:m|Wait:l|Play another game:l|Complain:r|Watch videos:r|Sleep:d|Try again:d'),
-  q('x-play-030', 'Name something you do when you should be doing homework.', 'Play Gorilla Tag:m|Watch videos:l|Scroll Discord:l|Build:r|Race:r|Procrastinate:d|Do it last minute:d'),
+  q('x-play-030', 'Name something you do when you put off homework for Gorilla Tag.', 'Play Gorilla Tag:m|Watch videos:l|Scroll Discord:l|Build:r|Race:r|Procrastinate:d|Do it last minute:d'),
 
   q('x-play-031', 'Name a game to play at spawn.', 'Tag:m|Hide and seek:l|Race:l|1v1:r|Floor is lava:r|Follow the leader:d|Red light green light:d'),
   q('x-play-032', 'Name a game to play in the mall.', 'Hide and seek:m|Tag:l|Race:l|Simon says:r|Elevator game:r|Cosplay contest:d|Follow the leader:d'),

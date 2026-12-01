@@ -84,7 +84,7 @@ export const extraCommunity: Prompt[] = [
   q('x-com-070', 'Name a way to make someone feel left out.', 'Ignore them:m|Whisper:l|Make a group:l|Talk over them:r|Leave them:r|Kick them:d|Laugh at them:d'),
 
   q('x-com-071', 'Name a way to cheer someone up.', 'Say nice try:m|Give a compliment:l|Invite them:l|Do a trick:r|Give a gift:r|Tell a joke:d|Play their favorite map:d'),
-  q('x-com-072', 'Name a way to calm someone down.', 'Talk slowly:m|Apologize:l|Give them space:l|Change the subject:r|Invite them to chill:r|Mute them:d|Leave:d'),
+  q('x-com-072', 'Name a way to calm someone down in a Gorilla Tag lobby.', 'Talk slowly:m|Apologize:l|Give them space:l|Change the subject:r|Invite them to chill:r|Mute them:d|Leave:d'),
   q('x-com-073', 'Name a way to get someone to join your game.', 'Invite them:m|Ask nicely:l|Show the mode:l|Promise a prize:r|Bring a friend:r|Start without them:d|Send a code:d'),
   q('x-com-074', 'Name a way to get someone to leave you alone.', 'Ask them to stop:m|Walk away:l|Mute them:l|Report them:r|Hide:r|Switch lobbies:d|Block them:d'),
   q('x-com-075', 'Name a way to get someone to follow you.', 'Wave:m|Jump:l|Run:l|Show a trick:r|Promise a secret:r|Lead them to a prize:d|Use a trail:d'),
