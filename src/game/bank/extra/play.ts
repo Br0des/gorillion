@@ -140,7 +140,7 @@ export const extraPlay: Prompt[] = [
 
   q('x-play-121', 'Name a way to play Gorilla Tag.', 'Casual:m|Competitive:l|Roleplay:l|Speedrun:r|Build:r|Chill:d|Tournament:d'),
   q('x-play-122', 'Name a way to play Gorilla Tag without a mic.', 'Emote:m|Wave:l|Point:l|Type:r|Use a sign:r|Follow:r|Play solo:d'),
-  q('x-play-123', 'Name a way to play with one hand.', 'Use a controller:m|Use hand tracking:l|Grip with one hand:l|Lean:r|Use your head:r|Use a wall:r|Ask for help:d'),
+  q('x-play-123', 'Name a way to play with one hand.', 'Use a controller:m|Grip with one hand:l|Lean:l|Use your thumb:r|Use your head:r|Use a wall:r|Ask for help:d'),
   q('x-play-124', 'Name a way to play while seated.', 'Sit on a couch:m|Use a stool:l|Lean forward:l|Use smooth turn:r|Use a swivel chair:r|Play a chill mode:r|Take breaks:d'),
   q('x-play-125', 'Name a way to play Gorilla Tag while standing.', 'Roomscale:m|Turn your body:l|Walk in place:l|Use a mat:r|Clear the room:r|Wear a strap:r|Take breaks:d'),
   q('x-play-126', 'Name a way to play in a small room.', 'Stand still:m|Use snap turn:l|Use a mat:l|Clear space:r|Seated mode:r|Use a boundary:r|Play chill:d'),

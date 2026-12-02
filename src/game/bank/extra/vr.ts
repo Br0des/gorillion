@@ -7,9 +7,9 @@ const q = makeExtra('vr');
 export const extraVr: Prompt[] = [
   q('x-vr-001', 'Name a standalone headset.', 'Quest 2:m|Quest 3:m|Quest 3S:l|Quest Pro:l|Pico 4:r|Vive Focus:r|Pico Neo:d'),
   q('x-vr-002', 'Name a headset that needs a PC.', 'Index:m|Vive:l|Rift:l|Rift S:r|Pimax:r|Varjo:d|Reverb:d'),
-  q('x-vr-003', 'Name a headset with hand tracking.', 'Quest 2:m|Quest 3:m|Quest Pro:l|Quest 3S:l|Pico 4:r|Vive Focus:r|Index:d'),
-  q('x-vr-004', 'Name a headset with passthrough.', 'Quest 3:m|Quest 3S:l|Quest Pro:l|Varjo XR:r|Pico 4:r|Vive Focus:d|Vision Pro:d'),
-  q('x-vr-005', 'Name a headset with eye tracking.', 'Quest Pro:m|PSVR2:l|Vive Pro Eye:l|Pico 4 Pro:r|Varjo:r|Vision Pro:d|Pimax:d'),
+  q('x-vr-003', 'Name something a VR headset can do.', 'Track your hands:m|Play games:l|Passthrough:l|Play sound:r|Connect to a PC:r|Record video:d|Set a boundary:d'),
+  q('x-vr-004', 'Name a part of a VR headset.', 'Strap:m|Lens:l|Foam:l|Face cushion:r|Battery:r|Tracking camera:d|USB-C port:d'),
+  q('x-vr-005', 'Name something VR can track.', 'Your head:m|Your hands:l|Your eyes:l|Your controllers:r|Your body:r|Your room:d|Your voice:d'),
   q('x-vr-006', 'Name a headset with inside-out tracking.', 'Quest 2:m|Quest 3:m|Quest 3S:l|Quest Pro:l|Pico 4:r|Vive Focus:r|Rift S:d'),
   q('x-vr-007', 'Name a headset with a cable.', 'Index:m|Vive:l|Rift:l|Rift S:r|PSVR2:r|Pimax:d|Varjo:d'),
   q('x-vr-008', 'Name a headset without a cable.', 'Quest 2:m|Quest 3:m|Quest 3S:l|Quest Pro:l|Pico 4:r|Vive Focus:r|Vision Pro:d'),

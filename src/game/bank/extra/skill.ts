@@ -56,7 +56,7 @@ export const extraSkill: Prompt[] = [
   q('x-skill-045', 'Name a way to practice with a map.', 'Run the route:m|Learn the secrets:l|Practice the jump:l|Time the map:r|Race the ghost:r|Explore:r|Build a route:d'),
   q('x-skill-046', 'Name a way to practice with a mode.', 'Tag:m|Race:l|1v1:l|Paintbrawl:r|Huntdown:r|Freeze Tag:r|Custom:d'),
   q('x-skill-047', 'Name a way to practice with a gadget.', 'Tentacles:m|Hoverboard:l|Blaster:l|Slingshot:r|Grapple:r|Jetpack:r|Balloons:d'),
-  q('x-skill-048', 'Name a way to practice with a setting.', 'Turn speed:m|Smooth turn:l|Snap turn:l|Height:r|Hand tracking:r|Vignette:r|Refresh rate:d'),
+  q('x-skill-048', 'Name a way to practice with a setting.', 'Turn speed:m|Smooth turn:l|Snap turn:l|Height:r|Movement mode:r|Vignette:r|Refresh rate:d'),
   q('x-skill-049', 'Name a way to practice with a break.', 'Stand up:m|Drink water:l|Rest your eyes:l|Walk:r|Stretch:r|Nap:r|Take a day off:d'),
   q('x-skill-050', 'Name a way to practice with a schedule.', 'Daily:m|Weekly:l|Before school:l|After dinner:r|Weekends:r|Tournament prep:r|Off-season:d'),
 

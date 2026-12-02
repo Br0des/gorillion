@@ -103,13 +103,13 @@ export const maps: Prompt[] = [
     a('A lever', 'gorillion'),
   ]),
 
-  p('added2024', 'Name a map Gorilla Tag added in 2024.', [
-    a('Metropolis', 'moss', 'metro'),
-    a('Arcade', 'lobby'),
-    a('Bayou', 'lobby'),
-    a('Monke Blocks', 'rare', 'monke block'),
-    a('Mines', 'rare', 'mine'),
-    a('Good Monke Mall', 'deepcut', 'monke mall', 'atrium'),
-    a('Taiga', 'gorillion'),
+  p('added2024', 'Name a map players ask for a remake of.', [
+    a('Forest', 'moss'),
+    a('Caves', 'lobby'),
+    a('City', 'lobby'),
+    a('Canyon', 'rare'),
+    a('Basement', 'rare'),
+    a('Beach', 'deepcut'),
+    a('Mines', 'gorillion', 'mine'),
   ]),
 ];

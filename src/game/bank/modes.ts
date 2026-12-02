@@ -59,7 +59,7 @@ export const modes: Prompt[] = [
     a('Prop Hunt', 'gorillion', 'prop hunt'),
   ]),
 
-  p('modegoal', 'Name a way to lose a mode.', [
+  p('modegoal', 'Name a way to lose a round in Gorilla Tag.', [
     a('Get tagged', 'moss'),
     a('Get infected', 'lobby'),
     a('Run out of time', 'lobby'),

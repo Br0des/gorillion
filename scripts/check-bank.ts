@@ -88,6 +88,18 @@ function expectSuggest(id: string, query: string, label: string) {
   }
 }
 
+function expectMiss(id: string, query: string) {
+  const prompt = PROMPTS.find((candidate) => candidate.id === id);
+  if (!prompt) {
+    fail(`missing test prompt ${id}`);
+    return;
+  }
+  const result = resolveAnswer(prompt, query);
+  if (result.status === 'hit') {
+    fail(`"${query}" on ${id} should not be accepted, got ${result.answer.label}`);
+  }
+}
+
 // Every question accepts about forty answers: its curated bank plus the
 // common topic pool it falls back to. Gorillion stays curated-only.
 for (const prompt of PROMPTS) {
@@ -245,6 +257,153 @@ expectHit('x-com-154', 'it was spam', 'It was spam');
 expectHit('x-com-156', 'loud', 'They are loud');
 expectHit('move', 'fly', 'Glide');
 expectHit('move', 'flying', 'Glide');
+
+// The answers a player would actually type first must be accepted. These are
+// the obvious, common answers that the topic pools used to miss.
+expectHit('x-map-021', 'climb', 'Climb a tree');
+expectHit('x-map-021', 'run', 'Run');
+expectHit('x-map-021', 'zipline', 'Take the zipline');
+expectHit('getcosmetic', 'buy it', 'Buy it');
+expectHit('getcosmetic', 'open a crate', 'Open a crate');
+expectHit('x-world-138', 'hat', 'A hat');
+expectHit('x-world-138', 'trail', 'A trail');
+expectHit('x-com-157', 'their mic broke', 'Their mic broke');
+expectHit('x-com-157', 'they got shy', 'They got shy');
+expectHit('report', 'they cheat', 'Cheating');
+expectHit('report', 'they scream', 'Screaming');
+expectHit('x-dev-033', 'test build', 'Test build');
+expectHit('x-world-036', 'rubber band', 'Rubber band');
+expectHit('x-com-055', 'speedrun clan', 'Speedrun clan');
+expectHit('x-vr-031', 'cotton swab', 'Cotton swab');
+expectHit('head', 'visor', 'Visor');
+expectHit('biome', 'desert', 'Desert');
+expectHit('x-cos-014', 'pumpkins', 'Pumpkins');
+expectHit('x-play-099', 'host a map night', 'Host a map night');
+expectHit('x-move-081', 'panic jumping', 'Panic jumping');
+expectHit('x-world-064', 'a cellar', 'A cellar');
+expectHit('x-world-120', 'skybox', 'A skybox');
+expectHit('x-move-109', 'fakeout', 'Fakeouts');
+
+// Answer-type routing: a mode question keeps its modes, a "kind of" question
+// answers with that kind of thing, and a skill question answers with a skill.
+expectHit('x-mode-048', 'infection', 'Infection');
+expectHit('x-mode-048', 'hide and seek', 'Hide and seek');
+expectHit('x-map-071', 'footsteps', 'Footsteps');
+expectHit('x-dev-036', 'trading', 'Trading');
+expectHit('x-dev-001', 'steam', 'SteamVR');
+expectHit('x-dev-001', 'sidequest', 'Sidequest');
+expectHit('x-com-046', 'tryhard', 'Tryhard');
+expectHit('x-com-052', 'og', 'OG');
+expectHit('x-com-117', 'nice', 'Nice');
+expectHit('x-world-074', 'smog', 'Smog');
+expectHit('x-dev-023', 'chat filter', 'A chat filter');
+expectHit('x-skill-003', 'modding', 'Modding');
+expectHit('x-world-082', 'mirror', 'A mirror');
+expectHit('x-world-017', 'robin', 'Robin');
+expectHit('x-world-019', 'koi', 'Koi');
+expectHit('x-world-023', 'toadstool', 'Toadstool');
+expectHit('x-world-024', 'amethyst', 'Amethyst');
+expectHit('x-world-073', 'blizzard', 'Blizzard');
+expectHit('x-world-080', 'silhouette', 'Silhouette');
+expectHit('x-com-056', 'trading server', 'Trading server');
+expectHit('x-com-041', 'quick match', 'Quick match');
+expectHit('x-skill-044', 'montage', 'Montage');
+
+// Wrong-type families audit 2 named: each answer below belongs to the thing the
+// question asked about, not to the map or the update around it.
+expectHit('colour', 'red', 'Red');
+expectHit('x-move-032', 'ice', 'Ice');
+expectHit('x-move-050', 'branch', 'A branch');
+expectHit('x-move-086', 'lag spike', 'Lag');
+expectHit('x-move-086', 'dead battery', 'A dead battery');
+expectHit('x-world-063', 'mirror', 'Mirror');
+expectHit('x-world-063', 'chrome ball', 'A chrome ball');
+expectHit('moves', 'platform', 'A platform');
+expectHit('x-map-119', 'sign', 'Sign');
+expectHit('x-map-119', 'rule board', 'A rule board');
+expectHit('x-vr-024', 'head strap', 'Head strap');
+expectHit('x-vr-042', 'fitxr', 'FitXR');
+expectHit('x-play-016', 'stretch', 'Stretch');
+expectHit('x-dev-028', 'fps', 'FPS');
+expectHit('x-dev-046', 'new spawn', 'New spawn');
+expectHit('x-dev-046', 'new shortcut', 'A new shortcut');
+expectHit('x-world-135', 'old map', 'An old map');
+expectHit('x-com-060', 'bracket tournament', 'A bracket tournament');
+expectHit('x-com-051', 'silent lurker', 'A silent lurker');
+expectHit('x-play-106', 'win a race', 'Win a race');
+
+// Questions that used to assume a feature Gorilla Tag does not have (hand
+// tracking movement, a jump button, referees, digging, flying) now ask about
+// things a real player can answer, and the answers are the real ones.
+expectHit('x-move-065', 'jump', 'Jump');
+expectHit('x-move-065', 'leave and rejoin', 'Leave and rejoin');
+expectHit('x-move-059', 'swing your arms', 'Swing your arms');
+expectHit('x-move-060', 'movement mode', 'Movement mode');
+expectHit('x-move-063', 'refresh rate', 'Refresh rate');
+expectHit('x-move-064', 'fresh battery', 'Fresh battery');
+expectHit('x-move-117', 'movement mode', 'Movement mode');
+expectHit('x-move-018', 'wall run', 'Wall run');
+expectHit('x-move-024', 'grab a rail', 'Grab a rail');
+expectHit('x-skill-048', 'movement mode', 'Movement mode');
+expectHit('x-play-123', 'use your thumb', 'Use your thumb');
+expectHit('x-dev-045', 'climb speed', 'Climb speed');
+expectHit('x-dev-022', 'videos', 'Videos');
+expectHit('x-mode-024', 'ghost tag', 'Ghost Tag');
+expectHit('x-mode-038', 'casual', 'Casual');
+expectHit('x-mode-046', 'freeze tag', 'Freeze Tag');
+expectHit('x-mode-055', 'paintbrawl', 'Paintbrawl');
+expectHit('x-mode-056', 'custom', 'Custom');
+expectHit('x-mode-059', 'prop hunt', 'Prop Hunt');
+expectHit('x-mode-071', 'infection', 'Infection');
+expectHit('x-mode-073', 'monke ball', 'Monke Ball');
+expectHit('x-mode-074', 'paintbrawl', 'Paintbrawl');
+expectHit('x-mode-075', 'custom', 'Custom');
+expectHit('x-mode-077', 'ambush', 'Ambush');
+expectHit('x-mode-078', 'casual', 'Casual');
+expectHit('x-com-013', 'report them', 'Report them');
+expectHit('x-map-121', 'dock', 'A dock');
+expectHit('x-map-090', 'arcade', 'Arcade');
+expectHit('x-map-091', 'city', 'City');
+expectHit('x-map-107', 'forest', 'Forest');
+expectHit('x-map-110', 'basement', 'Basement');
+expectHit('x-vr-003', 'track your hands', 'Track your hands');
+expectHit('x-vr-004', 'strap', 'Strap');
+expectHit('x-vr-005', 'your head', 'Your head');
+expectMiss('x-move-056', 'hand tracking');
+expectMiss('x-move-060', 'hand tracking');
+expectMiss('x-move-117', 'hand tracking');
+expectMiss('x-vr-003', 'index');
+expectMiss('x-vr-005', 'quest 3');
+expectHit('x-mode-073', 'tag', 'Tag');
+expectHit('x-mode-065', 'freeze tag', 'Freeze Tag');
+expectMiss('x-move-060', 'cable');
+expectMiss('x-move-060', 'controller');
+expectMiss('x-move-056', 'battery');
+expectMiss('x-move-056', 'strap');
+expectMiss('button', 'headset');
+expectHit('x-move-057', 'climb', 'Climb');
+expectMiss('x-move-117', 'sound');
+expectMiss('x-move-063', 'quest 3');
+expectMiss('x-move-064', 'strap');
+expectMiss('x-move-065', 'crouch');
+expectMiss('x-mode-070', 'the mall');
+expectMiss('x-mode-076', 'finish first');
+expectMiss('x-vr-003', 'battery');
+expectMiss('x-vr-004', 'cable');
+expectMiss('x-vr-005', 'your light');
+expectMiss('x-map-021', 'minecart');
+expectHit('version', 'a bug', 'A bug');
+expectHit('updateyear', 'cosmetics', 'Cosmetics');
+expectHit('added2024', 'forest', 'Forest');
+expectHit('modegoal', 'get tagged', 'Get tagged');
+expectHit('x-world-069', 'sunbeam', 'Sunbeam');
+expectHit('x-world-134', 'limited cosmetic', 'A limited cosmetic');
+expectHit('x-world-136', 'portal', 'A portal');
+expectHit('x-world-095', 'balloon', 'A balloon');
+expectHit('x-world-097', 'bee', 'A bee');
+expectHit('x-world-143', 'time', 'Time');
+expectHit('x-world-142', 'depth', 'Depth');
+expectHit('x-com-132', 'drama', 'Drama');
 
 let totalAnswers = 0;
 let gorillionAnswers = 0;

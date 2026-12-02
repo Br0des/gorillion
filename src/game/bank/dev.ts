@@ -4,14 +4,14 @@ import { a, makePrompt } from './helpers';
 const p = makePrompt('dev');
 
 export const dev: Prompt[] = [
-  p('updateyear', 'Name a year Gorilla Tag was updated.', [
-    a('2021', 'moss'),
-    a('2022', 'lobby'),
-    a('2023', 'lobby'),
-    a('2024', 'rare'),
-    a('2025', 'rare'),
-    a('2026', 'deepcut'),
-    a('Every year', 'gorillion'),
+  p('updateyear', 'Name something the devs update often.', [
+    a('Cosmetics', 'moss'),
+    a('The shop', 'lobby', 'shop'),
+    a('Maps', 'lobby'),
+    a('Modes', 'rare'),
+    a('Bugs', 'rare', 'bug fixes'),
+    a('Events', 'deepcut'),
+    a('The UI', 'gorillion', 'menu'),
   ]),
 
   p('changed', 'Name something the devs have changed in Gorilla Tag.', [
@@ -94,13 +94,13 @@ export const dev: Prompt[] = [
     a('Test maps', 'gorillion'),
   ]),
 
-  p('version', 'Name a word you see in a Gorilla Tag version number.', [
-    a('Update', 'moss'),
-    a('Patch', 'lobby'),
-    a('Build', 'lobby'),
-    a('Release', 'rare'),
-    a('Beta', 'rare'),
-    a('Alpha', 'deepcut'),
-    a('Hotfix', 'gorillion'),
+  p('version', 'Name something you can report to the devs.', [
+    a('A bug', 'moss'),
+    a('A cheater', 'lobby', 'cheating'),
+    a('A glitch', 'lobby'),
+    a('A crash', 'rare'),
+    a('An exploit', 'rare'),
+    a('A bad lobby', 'deepcut'),
+    a('A hacker', 'gorillion'),
   ]),
 ];

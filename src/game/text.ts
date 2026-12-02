@@ -98,6 +98,10 @@ function keysFor(raw: string): string[] {
     keys.add(form);
     const joined = squash(form);
     if (form.includes(' ') && joined.length >= 8) keys.add(joined);
+    // "A bee" should answer to "bee", and "The mall" to "mall": players type
+    // the noun, not the article the bank happens to use.
+    const bare = form.replace(/^(a|an|the) /, '');
+    if (bare !== form && bare.length >= 3 && !bare.includes(' ')) keys.add(bare);
   }
   return [...keys];
 }
@@ -214,6 +218,23 @@ const QUERY_ALIASES: Record<string, string[]> = {
 type PromptIndex = Map<string, Answer>;
 
 const indexCache = new WeakMap<Prompt, PromptIndex>();
+const realFormCache = new WeakMap<Prompt, Set<string>>();
+
+function realFormSet(prompt: Prompt): Set<string> {
+  const cached = realFormCache.get(prompt);
+  if (cached) return cached;
+  const forms = new Set<string>();
+  for (const answer of prompt.answers) {
+    for (const form of [answer.label, ...answer.alts]) {
+      const key = normalize(form);
+      if (!key) continue;
+      forms.add(key);
+      forms.add(squash(key));
+    }
+  }
+  realFormCache.set(prompt, forms);
+  return forms;
+}
 
 export function indexFor(prompt: Prompt): PromptIndex {
   const cached = indexCache.get(prompt);
@@ -349,9 +370,14 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
     }
   }
 
+  // Only real labels and aliases may be suggested. The index also holds built
+  // word forms ("cheate" for Cheating), and suggesting one of those used to
+  // beat a bank hit that the player had actually typed.
+  const realForms = realFormSet(prompt);
   for (const { text: candidateQuery, dropped } of fuzzyQueries) {
     if (!candidateQuery) continue;
     for (const [phrase, answer] of index) {
+      if (!realForms.has(phrase) && !realForms.has(squash(phrase))) continue;
       const cap = suggestionThreshold(phrase.length);
       const d = distance(candidateQuery, phrase, cap);
       if (d > cap) continue;
@@ -371,7 +397,13 @@ export function resolveAnswer(prompt: Prompt, raw: string): Resolution {
   // A near-miss on a longer phrase ("gohst tag") is a better answer than the
   // short word that happened to be contained in the query ("tag").
   const hitPhrase = contained ? containedPhrase : insidePhrase;
-  if (best && (!bankHit || best.phrase.length > hitPhrase.length)) {
+  // Suggesting the bank answer the player already reached is pointless: the
+  // containment hit is the same answer, and hits score more than suggestions.
+  if (
+    best &&
+    best.answer !== bankHit &&
+    (!bankHit || best.phrase.length > hitPhrase.length)
+  ) {
     return { status: 'suggest', answer: best.answer, matched: best.phrase };
   }
   if (bankHit) {

@@ -18,7 +18,7 @@ export const extraCommunity: Prompt[] = [
 
   q('x-com-011', 'Name something players do when someone breaks a rule.', 'Warn them:m|Kick them:l|Report them:l|Tell the host:r|Ignore it:r|Argue:d|Start a vote:d'),
   q('x-com-012', 'Name something players do when someone cheats.', 'Report them:m|Leave:l|Kick them:l|Expose them:r|Record them:r|Ignore it:d|Join them:d'),
-  q('x-com-013', 'Name something players do when someone teamers.', 'Report them:m|Leave:l|Ask them to stop:l|Team up too:r|Target them:r|Tell the host:d|Ignore it:d'),
+  q('x-com-013', 'Name something players do when someone teams.', 'Report them:m|Leave:l|Ask them to stop:l|Team up too:r|Target them:r|Tell the host:d|Ignore it:d'),
   q('x-com-014', 'Name something players do when someone screams.', 'Mute them:m|Leave:l|Scream back:l|Ask them to stop:r|Report them:r|Laugh:d|Ignore it:d'),
   q('x-com-015', 'Name something players do when someone grabs them.', 'Shake them off:m|Push back:l|Run:l|Grab back:r|Ask them to stop:r|Report them:d|Laugh:d'),
   q('x-com-016', 'Name something players do when someone follows them.', 'Run:m|Hide:l|Ask them to stop:l|Lead them to a trap:r|Ignore them:r|Teleport:d|Leave:d'),
