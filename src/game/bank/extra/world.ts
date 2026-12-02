@@ -53,7 +53,7 @@ export const extraWorld: Prompt[] = [
   q('x-world-042', 'Name something you find in the Good Monke Mall.', 'Shop:m|Elevator:l|Fountain:l|Arcade:r|Food court:r|Escalator:d|Atrium:d'),
   q('x-world-043', 'Name something you find inside a building in Gorilla Tag.', 'Couch:m|Bed:l|Table:l|Lamp:r|Door:r|Kitchen:d|Attic:d'),
   q('x-world-044', 'Name something you find in the Basement map.', 'Box:m|Maze:l|Couch:l|Pillar:r|Poster:r|Dungeon:d|Furnace:d'),
-  q('x-world-045', 'Name something you find in the Attic map.', 'Box:m|TV:l|Computer:l|Fan:r|Maze:r|Leaderboard:r|Cosmetic stand:r|Dust:d|Cobweb:d|Trunk:d|Toy:d|Rafters:d|Window:d'),
+  q('x-world-045', 'Name something you find in the Attic map.', 'Box:m|TV:l|Television:l|Computer:l|Fan:r|Maze:r|Leaderboard:r|Cosmetic stand:r|Cosmetic shelves:r|Cosmetic shelf:r|Building mat:r|Size changer:r|GorillaOS:d|Gamemode changer:d|Dust:d|Cobweb:d|Trunk:d|Toy:d|Rafters:d|Window:d'),
   q('x-world-046', 'Name something you find in the Mines.', 'Minecart:m|Tracks:l|Lantern:l|Crystal:r|Ladder:r|Shaft:d|Cave-in:d'),
   q('x-world-047', 'Name something you find in the Temple map.', 'Statue:m|Torch:l|Stone:l|Vine:r|Altar:r|Trap:d|Treasure:d'),
   q('x-world-048', 'Name something you find in the Pyramid map.', 'Sand:m|Tomb:l|Torch:l|Sarcophagus:r|Trap:r|Treasure:d|Hieroglyph:d'),
