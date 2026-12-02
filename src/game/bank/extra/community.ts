@@ -24,7 +24,7 @@ export const extraCommunity: Prompt[] = [
   q('x-com-016', 'Name something players do when someone follows them.', 'Run:m|Hide:l|Ask them to stop:l|Lead them to a trap:r|Ignore them:r|Teleport:d|Leave:d'),
   q('x-com-017', 'Name something players do when someone copies them.', 'Change cosmetics:m|Ask them to stop:l|Ignore them:l|Copy them back:r|Laugh:r|Leave:d|Report:d'),
   q('x-com-018', 'Name something players do when someone ignores them.', 'Try again:m|Leave:l|Ask a friend:l|Wave:r|Jump in front:r|Give up:d|Mute them:d'),
-  q('x-com-019', 'Name something players do when someone helps them.', 'Say thanks:m|Friend them:l|Wave:l|Give them a cosmetic:r|Team with them:r|Invite them:d|Pay it forward:d'),
+  q('x-com-019', 'Name something players do when someone helps them.', 'Say thanks:m|Friend them:l|Wave:l|Give them a compliment:r|Team with them:r|Invite them:d|Pay it forward:d'),
   q('x-com-020', 'Name something players do when someone gifts them.', 'Say thanks:m|Friend them:l|Gift back:l|Show it off:r|Invite them:r|Take a photo:d|Tell the lobby:d'),
 
   q('x-com-021', 'Name something players do when someone invites them.', 'Join:m|Ask where:l|Bring a friend:l|Say yes:r|Check the mode:r|Ignore it:d|Decline:d'),
@@ -36,7 +36,7 @@ export const extraCommunity: Prompt[] = [
   q('x-com-027', 'Name something players do when someone leaves for school.', 'Say bye:m|Wave:l|Ask when they are back:l|Keep playing:r|Invite them later:r|Make a joke:d|Promise to wait:d'),
   q('x-com-028', 'Name something players do when someone says they are quitting.', 'Ask why:m|Say bye:l|Try to stop them:l|Give them a gift:r|Take a photo:r|Make a speech:d|Wish them luck:d'),
   q('x-com-029', 'Name something players do when someone reaches a milestone.', 'Congratulate them:m|Clap:l|Jump:l|Take a photo:r|Throw a party:r|Give a gift:d|Post it:d'),
-  q('x-com-030', 'Name something players do when someone gets a rare cosmetic.', 'Ask where:m|Stare:l|Congratulate:l|Copy their outfit:r|Take a photo:r|Trade offers:d|Follow them:d'),
+  q('x-com-030', 'Name something players do when someone gets a rare cosmetic.', 'Ask where:m|Stare:l|Congratulate:l|Copy their outfit:r|Take a photo:r|Ask for the set:d|Follow them:d'),
 
   q('x-com-031', 'Name something players do when someone hits a record.', 'Congratulate them:m|Ask how:l|Watch the clip:l|Try to beat it:r|Post it:r|Give a gift:d|Ask for tips:d'),
   q('x-com-032', 'Name something players do when someone loses a race.', 'Say gg:m|Laugh:l|Rematch:l|Give tips:r|Blame lag:r|Cheer them up:d|Move on:d'),
@@ -65,8 +65,8 @@ export const extraCommunity: Prompt[] = [
   q('x-com-053', 'Name a kind of newbie.', 'Tutorial newbie:m|First-day player:l|Returning newbie:l|Young newbie:r|Silent newbie:r|Confused newbie:d|Natural:d'),
   q('x-com-054', 'Name a kind of alt.', 'Smurf:m|Second account:l|Ban evader:l|Testing alt:r|Friend alt:r|Secret alt:d|Clan alt:d'),
   q('x-com-055', 'Name a kind of clan.', 'Tag clan:m|Race clan:l|Build clan:l|Roleplay clan:r|Competitive clan:r|Modding clan:d|Friend clan:d'),
-  q('x-com-056', 'Name a kind of Discord server.', 'Clan server:m|Fan server:l|Trading server:l|Roleplay server:r|Modding server:r|Event server:d|Dev server:d'),
-  q('x-com-057', 'Name a kind of group chat.', 'Friend chat:m|Clan chat:l|Lobby chat:l|Trade chat:r|Event chat:r|Meme chat:d|Study chat:d'),
+  q('x-com-056', 'Name a kind of Discord server.', 'Clan server:m|Fan server:l|Art server:l|Roleplay server:r|Modding server:r|Event server:d|Dev server:d'),
+  q('x-com-057', 'Name a kind of group chat.', 'Friend chat:m|Clan chat:l|Lobby chat:l|Art chat:r|Event chat:r|Meme chat:d|Study chat:d'),
   q('x-com-058', 'Name a kind of meetup.', 'Stump meetup:m|Mall meetup:l|Beach meetup:l|Event meetup:r|Clan meetup:r|Birthday meetup:d|Charity meetup:d'),
   q('x-com-059', 'Name a kind of event.', 'Halloween event:m|Winter event:l|Anniversary:l|Community event:r|Charity event:r|Tournament:d|Meetup:d'),
   q('x-com-060', 'Name a kind of tournament.', 'Tag tournament:m|Race tournament:l|1v1 tournament:l|Paintbrawl tournament:r|Build tournament:r|Speedrun tournament:d|Charity tournament:d'),
@@ -78,9 +78,9 @@ export const extraCommunity: Prompt[] = [
   q('x-com-065', 'Name a kind of meme.', 'Reaction image:m|Clip meme:l|Text meme:l|Edit meme:r|Sound meme:r|Inside joke:d|Copypasta:d'),
 
   q('x-com-066', 'Name a way to make someone laugh.', 'Fall over:m|Make a face:l|Tell a joke:l|Do a trick:r|Use a funny voice:r|Dance:d|Send a meme:d'),
-  q('x-com-067', 'Name a way to make someone angry.', 'Team:m|Grab them:l|Follow them:l|Copy them:r|Scream:r|Break a rule:d|Steal their kill:d'),
+  q('x-com-067', 'Name a way to make someone angry.', 'Team:m|Grab them:l|Follow them:l|Copy them:r|Scream:r|Break a rule:d|Break their build:d'),
   q('x-com-068', 'Name a way to make someone nervous.', 'Chase them:m|Stare:l|Hide:l|Whisper:r|Follow quietly:r|Turn off the lights:d|Use a ghost:d'),
-  q('x-com-069', 'Name a way to make someone feel welcome.', 'Wave:m|Say hi:l|Invite them:l|Show them around:r|Give them a cosmetic:r|Teach them:r|Add them:d'),
+  q('x-com-069', 'Name a way to make someone feel welcome.', 'Wave:m|Say hi:l|Invite them:l|Show them around:r|Give them a compliment:r|Teach them:r|Add them:d'),
   q('x-com-070', 'Name a way to make someone feel left out in a Gorilla Tag lobby.', 'Ignore them:m|Whisper:l|A private lobby:l|Make a group:l|Talk over them:r|Leave them:r|Kick them:d|Laugh at them:d'),
 
   q('x-com-071', 'Name a way to cheer someone up.', 'Say nice try:m|Give a compliment:l|Invite them:l|Do a trick:r|Give a gift:r|Tell a joke:d|Play their favorite map:d'),
@@ -89,12 +89,12 @@ export const extraCommunity: Prompt[] = [
   q('x-com-074', 'Name a way to get someone to leave you alone in a Gorilla Tag lobby.', 'Ask them to stop:m|Walk away:l|Mute them:l|Report them:r|Hide:r|Switch lobbies:d|Block them:d'),
   q('x-com-075', 'Name a way to get someone to follow you.', 'Wave:m|Jump:l|Run:l|Show a trick:r|Promise a secret:r|Lead them to a prize:d|Use a trail:d'),
   q('x-com-076', 'Name a way to get someone to trust you in a Gorilla Tag lobby.', 'Help them:m|Keep a promise:l|Give them a gift:l|Play fair:r|Teach them:r|Defend them:d|Share a secret:d'),
-  q('x-com-077', 'Name a way to get someone to team with you.', 'Ask:m|Offer a trade:l|Help them:l|Challenge them:r|Share a route:r|Promise a win:d|Join their clan:d'),
+  q('x-com-077', 'Name a way to get someone to team with you.', 'Ask:m|Offer to help:l|Help them:l|Challenge them:r|Share a route:r|Promise a win:d|Join their clan:d'),
   q('x-com-078', 'Name a way to get someone to race you.', 'Challenge them:m|Show a route:l|Count down:l|Bet a cosmetic:r|Pick a map:r|Say they are scared:d|Start running:d'),
   q('x-com-079', 'Name a way to get someone to 1v1 you.', 'Ask:m|Challenge them:l|Taunt them:l|Bet:r|Pick a map:r|Say they are scared:d|Start a queue:d'),
-  q('x-com-080', 'Name a way to get someone to show you a trick.', 'Ask:m|Compliment them:l|Challenge them:l|Offer a trade:r|Watch them:r|Say you cannot do it:d|Bet:d'),
+  q('x-com-080', 'Name a way to get someone to show you a trick.', 'Ask:m|Compliment them:l|Challenge them:l|Offer to help them:r|Watch them:r|Say you cannot do it:d|Bet:d'),
 
-  q('x-com-081', 'Name a way to get someone to share a cosmetic.', 'Ask:m|Trade:l|Compliment it:l|Offer a different one:r|Join their game:r|Help them first:d|Wait for an event:d'),
+  q('x-com-081', 'Name a way to get someone to show off a cosmetic.', 'Ask:m|Compliment it:l|Say it looks rare:l|Ask where they got it:r|Challenge them to a fashion show:r|Take a photo:d|Tell them it is cool:d'),
   q('x-com-082', 'Name a way to get someone to invite you.', 'Ask:m|Friend them:l|Help them:l|Join their lobby:r|Bring a friend:r|Show a trick:d|Wait:d'),
   q('x-com-083', 'Name a way to get someone to friend you.', 'Ask:m|Play together:l|Help them:l|Make them laugh:r|Give a gift:r|Join their clan:d|Be a regular:d'),
   q('x-com-084', 'Name a way to get someone to notice you.', 'Wave:m|Jump:l|Wear a rare cosmetic:l|Do a trick:r|Say their name:r|Use a tag effect:d|Play well:d'),
@@ -117,7 +117,7 @@ export const extraCommunity: Prompt[] = [
   q('x-com-099', 'Name a place players go to be alone.', 'The caves:m|The attic:l|Space:l|The treehouse:r|The tutorial:r|The deep mines:d|The crawlspace:d'),
   q('x-com-100', 'Name a place players go to find a group.', 'The stump:m|The mall:l|Spawn:l|The arcade:r|The beach:r|The city:r|The tutorial:d'),
 
-  q('x-com-101', 'Name a place players go to trade.', 'The mall:m|The stump:l|Spawn:l|A private room:r|Discord:r|The arcade:d|The city:d'),
+  q('x-com-101', 'Name a place players go to hang out.', 'The mall:m|The stump:l|Spawn:l|The beach:r|The arcade:r|The city:d|A private room:d'),
   q('x-com-102', 'Name a place players go to build.', 'Monke Blocks:m|Share My Blocks:l|The mall:l|A private room:r|The city:r|The beach:d|Space:d'),
   q('x-com-103', 'Name a place players go to race.', 'Canyon:m|Hoverpark:l|The city:l|The beach:r|Forest:r|Space:d|Ranked:d'),
   q('x-com-104', 'Name a place players go to practice.', 'Forest:m|The tutorial:l|Canyon:l|Hoverpark:r|The mall:r|Space:d|Ranked:d'),
@@ -153,16 +153,16 @@ export const extraCommunity: Prompt[] = [
   q('x-com-129', 'Name a rule in a tournament.', 'No cheating:m|Show up on time:l|Follow the bracket:l|No subs:r|Record your match:r|Respect the host:d|No mods:d'),
 
   q('x-com-130', 'Name a reason to block someone in Gorilla Tag.', 'They scream:m|They spam:l|They beg:l|They follow you:r|They cheat:r|They bully:d|They beg for shiny rocks:d|They scam:d'),
-  q('x-com-131', 'Name a reason to friend someone in Gorilla Tag.', 'They helped you:m|They made you laugh:l|They are good:l|They are chill:r|They invited you:r|They taught you:d|They gave you shiny rocks:d|They are a friend of a friend:d'),
+  q('x-com-131', 'Name a reason to friend someone in Gorilla Tag.', 'They helped you:m|They made you laugh:l|They are good:l|They are chill:r|They invited you:r|They taught you a route:d|They share your humor:d|They are a friend of a friend:d'),
   q('x-com-132', 'Name a reason to leave a Discord.', 'Drama:m|Spam:l|Toxicity:l|Dead chat:r|Bad mods:r|Too many pings:d|You quit:d'),
   q('x-com-133', 'Name a reason to join a clan.', 'Friends:m|Competition:l|Events:l|Cosmetics:r|Coaching:r|Clout:d|Trades:d'),
   q('x-com-134', 'Name a reason to change your username.', 'Someone copied it:m|You got bored:l|You joined a clan:l|You got reported:r|You want a fresh start:r|You lost a bet:d|You turned pro:d'),
   q('x-com-135', 'Name a reason to make an alt.', 'Start over:m|Play with a friend:l|Test a name:l|Avoid a ban:r|Make content:r|Join a clan:d|Hide:d'),
 
   q('x-com-136', 'Name a reason to host a private room.', 'Play with friends:m|Avoid squeakers:l|Run an event:l|Test a map:r|Record a video:r|Host a tournament:d|Practice:d'),
-  q('x-com-137', 'Name a reason to play in a public lobby.', 'Meet people:m|Show off:l|Find a game:l|Trade:r|Watch:r|Troll:d|Learn:d'),
+  q('x-com-137', 'Name a reason to play in a public lobby.', 'Meet people:m|Show off:l|Find a game:l|Find a clan:r|Watch:r|Troll:d|Learn:d'),
   q('x-com-138', 'Name a reason to play at night.', 'Friends are on:m|Less squeakers:l|Quiet lobby:l|Events:r|Better ping:r|You cannot sleep:d|Drama:d'),
-  q('x-com-139', 'Name a reason to play on a weekend.', 'Friends are free:m|Events:l|Tournaments:l|More players:r|Double XP:r|No school:d|Update day:d'),
+  q('x-com-139', 'Name a reason to play on a weekend.', 'Friends are free:m|Events:l|Tournaments:l|More players:r|More time:r|No school:d|Update day:d'),
   q('x-com-140', 'Name a reason to play with friends.', 'Fun:m|Teamwork:l|Talking:l|Racing:r|Building:r|Showing off:d|Making memories:d'),
 
   q('x-com-141', 'Name a reason to play alone.', 'Practice:m|Explore:l|Chill:l|Record:r|Learn a map:r|Avoid drama:d|Think:d'),
@@ -172,7 +172,7 @@ export const extraCommunity: Prompt[] = [
   q('x-com-145', 'Name a reason to apologize.', 'You grabbed them:m|You screamed:l|You teammed:l|You broke a rule:r|You lied:r|You left:d|You copied them:d'),
 
   q('x-com-146', 'Name a reason to forgive in a Gorilla Tag lobby.', 'They apologized in the lobby:m|They said sorry:m|It was an accident:l|They are a friend:l|It was a joke:r|You have done it too:r|They changed:d|Life is short:d'),
-  q('x-com-147', 'Name a reason to report a lobby.', 'Cheating:m|Screaming:l|Bullying:l|Mods:r|Teamers:r|Scam:d|Inappropriate name:d'),
+  q('x-com-147', 'Name something worth reporting a player for.', 'Cheating:m|Screaming:l|Bullying:l|Harassment:r|Teamers:r|Scam:d|Inappropriate name:d'),
   q('x-com-148', 'Name a reason to leave a team.', 'They cheat:m|They are toxic:l|They never play:l|You want to solo:r|You joined a clan:r|They lost:d|They kicked you:d'),
   q('x-com-149', 'Name a reason to start a team.', 'Friends:m|Competition:l|Events:l|Fun:r|Clout:r|Coaching:d|A tournament:d'),
   q('x-com-150', 'Name a reason to host an event.', 'Birthday:m|Anniversary:l|Holiday:l|Community:r|Charity:r|Clan:r|Contest:d'),
@@ -181,7 +181,7 @@ export const extraCommunity: Prompt[] = [
   q('x-com-152', 'Name a reason to make a video.', 'Share a clip:m|Teach:l|Make friends:l|Get famous:r|Document:r|Win a contest:d|For fun:d'),
   q('x-com-153', 'Name a reason to stop making videos.', 'Burnout:m|School:l|No views:l|Toxicity:r|Time:r|Equipment:d|Focus:d'),
   q('x-com-154', 'Name a reason to delete a Gorilla Tag post.', 'It flopped:m|It does bad:l|It leaked a map:l|It was wrong:l|It started drama:l|It broke a rule:r|You changed your mind:r|It was cringe:d|Someone asked:d'),
-  q('x-com-155', 'Name a reason to pin a message.', 'It has rules:m|It has a code:l|It has an event:l|It is important:r|It is funny:r|It is a guide:d|It is a warning:d'),
+  q('x-com-155', 'Name a reason to pin a message in a Gorilla Tag Discord.', 'It has rules:m|It has a code:l|It has an event:l|It is important:r|It is funny:r|It is a guide:d|It is a warning:d'),
 
   q('x-com-156', 'Name a reason to mute someone in a Gorilla Tag lobby.', 'They scream:m|They spam:l|They beg:l|They are toxic:r|They have a bad mic:r|They are eating:d|They are a squeaker:d|They are young:d'),
   q('x-com-157', 'Name a reason someone stops talking in a Gorilla Tag lobby.', 'Someone asked:m|They got muted:l|Their family walked in:l|They are eating:r|They are shy:r|They are recording:d|They lost their voice:d'),

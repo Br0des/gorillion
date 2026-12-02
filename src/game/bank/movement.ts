@@ -68,8 +68,8 @@ export const movement: Prompt[] = [
     a('B', 'lobby'),
     a('Thumbstick', 'rare'),
     a('Menu', 'rare'),
-    a('Power', 'deepcut'),
-    a('Reset', 'gorillion'),
+    a('X', 'deepcut'),
+    a('Y', 'gorillion'),
   ]),
 
   p('hand', 'Name something you do with your hands in Gorilla Tag.', [

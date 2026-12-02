@@ -41,14 +41,14 @@ const POOLS: Record<string, string[]> = {
     'Tree', 'Rock', 'Stone', 'Grass', 'Bench', 'Sign', 'Lamp', 'Bridge', 'Crate',
     'Platform', 'Ladder', 'Tunnel', 'Cave', 'Water', 'Mushroom', 'Flower', 'Fence',
     'Gate', 'Door', 'Window', 'Roof', 'Stairs', 'Ramp', 'Slide', 'Zipline', 'Rope',
-    'Campfire', 'Tent', 'Flag', 'Statue', 'Fountain', 'Coin', 'Chest', 'Key', 'Button',
+    'Campfire', 'Tent', 'Flag', 'Statue', 'Fountain', 'Chest', 'Key', 'Button',
     'Lever', 'Scoreboard', 'Timer', 'Spawn', 'Portal', 'Robot', 'Reactor', 'Minecart',
     'Barrel', 'Box', 'Shelf', 'Counter', 'Chair', 'Table', 'Trash can', 'Car', 'Road',
     'Streetlight', 'Building', 'Billboard', 'Sidewalk', 'Bus', 'Traffic light', 'Sand',
     'Snow', 'Crystal', 'Waterfall', 'River', 'Log', 'Stump', 'Vine', 'Leaf', 'Branch',
     'Wall', 'Floor', 'Ceiling', 'Picnic table', 'Treehouse', 'Elevator',
     'Vending machine', 'Mannequin', 'Poster', 'Banner', 'Pipe', 'Vent', 'Well', 'Boat',
-    'Ball', 'Trampoline', 'Swing', 'Spider web', 'Checkpoint', 'Finish line',
+    'Ball', 'Trampoline', 'Swing', 'Spider web', 'Finish line',
   ],
   mode: [
     'Tag', 'Infection', 'Huntdown', 'Freeze Tag', 'Ghost Tag', 'Prop Hunt',
@@ -216,7 +216,7 @@ const POOLS: Record<string, string[]> = {
   // What players actually do to each other in a lobby. This is also the pool for
   // every "name a way to greet / celebrate / troll / get someone to ..." prompt.
   social: [
-    'Wave', 'Say hi', 'Jump', 'Climb', 'Chat', 'Emote', 'Trade', 'Dance', 'Run', 'Hide',
+    'Wave', 'Say hi', 'Jump', 'Climb', 'Chat', 'Emote', 'Dance', 'Run', 'Hide',
     'Tag', 'Kick', 'Mute', 'Report', 'Invite', 'Friend', 'Gift', 'Team', 'Troll',
     'Scream', 'Laugh', 'Build', 'Explore', 'Chill', 'Race', 'Party up', 'Add friend',
     'Join', 'Leave', 'Host', 'Ban', 'Block', 'Share', 'Follow', 'Copy', 'Ignore',
@@ -294,10 +294,10 @@ const POOLS: Record<string, string[]> = {
   ],
   event: [
     'Halloween event', 'Winter event', 'Anniversary', 'Community event', 'Charity event',
-    'Tournament', 'Meetup', 'Giveaway', 'Contest', 'Party', 'Update', 'Double XP',
+    'Tournament', 'Meetup', 'Giveaway', 'Contest', 'Party', 'Update',
     'Cosmetics drop', 'Dev stream', 'Fan art contest', 'Race night', 'Clan night',
     'Movie night', 'Hide and seek night', '1v1 tournament', 'Map release', 'Mode release',
-    'Cosmetic release', 'Season pass', 'Battle pass', 'Daily challenge', 'Weekly challenge',
+    'Cosmetic release', 'Daily challenge', 'Weekly challenge',
     'Community night', 'Dev Q&A', 'Patch stream', 'Art contest', 'Screenshot contest',
     'Build contest', 'Race tournament', 'Tag tournament', 'Hide and seek event',
     'Costume contest', 'Secret Santa', 'Birthday event', 'New year event',
@@ -332,8 +332,8 @@ const POOLS: Record<string, string[]> = {
     'Host a lobby', 'Invite friends', 'Play with friends', 'Play solo', 'Join a clan',
     'Play a tournament', 'Mute your mic', 'Chat', 'Emote', 'Wave', 'High five',
     'Explore', 'Build', 'Race', 'Practice', 'Chill', 'Troll', 'Dance', 'Hide', 'Tag',
-    'Speedrun', '1v1', 'Trade', 'Take photos', 'Show off', 'Make friends', 'Minigames',
-    'Roleplay', 'Spectate', 'Warm up', 'Log off', 'Try a new map', 'Try a new mode',
+    'Speedrun', '1v1', 'Take photos', 'Show off', 'Make friends', 'Minigames',
+    'Roleplay', 'Warm up', 'Log off', 'Try a new map', 'Try a new mode',
     'Do a challenge', 'Speedrun a map', 'Build something', 'Explore a map',
     'Watch players', 'Afk', 'Scream', 'Laugh', 'Climb', 'Swing', 'Jump around',
     'Take a break', 'Change lobbies', 'Leave the lobby', 'Play tag',
@@ -672,7 +672,7 @@ const POOLS: Record<string, string[]> = {
     'Ladder', 'Rail', 'Pipe', 'Elevator', 'Minecart', 'Robot', 'Reactor', 'Chain', 'Gear',
     'Bolt', 'Beam', 'Plate', 'Grill', 'Vent', 'Wire', 'Cable', 'Antenna', 'Lamp post',
     'Signpost', 'Fence', 'Bucket', 'Barrel', 'Safe', 'Anvil', 'Hammer', 'Wrench', 'Sword',
-    'Shield', 'Helmet', 'Armor', 'Coin', 'Key', 'Padlock', 'Spring', 'Turbine', 'Nail',
+    'Shield', 'Helmet', 'Armor', 'Key', 'Padlock', 'Spring', 'Turbine', 'Nail',
     'Screw', 'Hinge', 'Railing', 'Metal door', 'Metal grate',
   ],
   store: [
@@ -715,7 +715,7 @@ const POOLS: Record<string, string[]> = {
     'Metal crate', 'Stone bench', 'Lava rock', 'Rubble pile', 'Concrete pipe', 'Giant cog',
   ],
   sink: [
-    'Rock', 'Metal', 'Minecart', 'Statue', 'Coin', 'Crate', 'Treasure', 'Anvil', 'Anchor',
+    'Rock', 'Metal', 'Minecart', 'Statue', 'Crate', 'Treasure', 'Anvil', 'Anchor',
     'Boulder', 'Safe', 'Barrel', 'Box', 'Chain', 'Sword', 'Hammer', 'Pipe', 'Gear',
     'Cannonball', 'Weight', 'Gravel', 'Pebble', 'Stone', 'Iron', 'Steel', 'Gold', 'Silver',
     'Concrete', 'Clay', 'Glass', 'Bone', 'Sand', 'Mud', 'Metal pipe', 'Heavy crate',
@@ -760,7 +760,7 @@ const POOLS: Record<string, string[]> = {
     'Tag', 'Infect', 'Avoid the infected', 'Survive', 'Run', 'Hide',
     'Last one standing', 'Tag backs', 'No camping', 'One life', 'No hiding',
     'Stay in bounds', 'No teaming', 'No tagging the infected', 'Infect everyone',
-    'Run away', 'Climb', 'Safe zone', 'Timer', 'Respawn', 'No spawn camping',
+    'Run away', 'Climb', 'Safe zone', 'Timer', 'No spawn camping',
     'No glitching', 'No teaming with infected', 'Touch the infected',
     'Avoid the tagger', 'Last survivor', 'No rematches', 'Friendly fire off',
     'Everyone starts', 'Host picks', 'Random tagger', 'Sudden death', 'No mods',
@@ -791,10 +791,10 @@ const POOLS: Record<string, string[]> = {
   lobbySetting: [
     'Mode', 'Map', 'Players', 'Mic', 'Time', 'Region', 'A join code', 'The host',
     'The timer', 'The rules', 'The score limit', 'Music', 'Voice chat', 'An emote',
-    'A trail', 'Team size', 'Friendly fire', 'Spawn point', 'Respawn time',
-    'Round length', 'Max players', 'Privacy', 'Invite only', 'Difficulty', 'Bots',
-    'Spectators', 'Map rotation', 'Start countdown', 'End condition', 'Gadgets',
-    'Allowed cosmetics', 'Gravity', 'Speed', 'Jump height', 'Warmup', 'Lives',
+    'A trail', 'Team size', 'Spawn point',
+    'Round length', 'Max players', 'Privacy', 'Invite only',
+    'Map rotation', 'Start countdown', 'End condition',
+    'Allowed cosmetics', 'Speed', 'Jump height', 'Warmup',
     'Host power', 'Kick power', 'The queue', 'Mode rotation', 'The lobby name',
     'The player limit',
   ],
@@ -802,7 +802,7 @@ const POOLS: Record<string, string[]> = {
     'A new map', 'A new mode', 'A new cosmetic', 'A gadget', 'A feature', 'An event',
     'A badge', 'Patch notes', 'A hotfix', 'A bug fix', 'A balance change', 'A season',
     'A rework', 'A spawn change', 'A UI change', 'A shop item', 'A trail', 'An emote',
-    'Photo mode', 'A leaderboard', 'Trading', 'A new lobby', 'Crossplay',
+    'Photo mode', 'A leaderboard', 'A new lobby', 'Crossplay',
     'Hand tracking', 'A physics tweak', 'A price change', 'A map remake', 'A sound',
     'A texture', 'A player model', 'A hat', 'A mask', 'A fur pattern', 'Voice chat',
     'A moderation tool', 'A server region', 'A report system', 'A friends list',
@@ -834,7 +834,7 @@ const POOLS: Record<string, string[]> = {
   platform: [
     'Crossplay', 'Cloud save', 'Achievements', 'Friends list', 'Party', 'Voice chat',
     'An invite code', 'Private lobby', 'Matchmaking', 'Reporting', 'Muting',
-    'Blocking', 'Leaderboard', 'Store', 'Code redemption', 'Trading', 'Photo mode',
+    'Blocking', 'Leaderboard', 'Store', 'Code redemption', 'Photo mode',
     'Server regions', 'Ping display', 'Account linking', 'Moderation', 'Player count',
     'Friend requests', 'Block list', 'Text chat', 'Push to talk', 'Spectator mode',
     'Replays', 'Cloud sync', 'Anti-cheat', 'Age gate', 'Privacy settings',
@@ -844,7 +844,7 @@ const POOLS: Record<string, string[]> = {
   ],
   stats: [
     'Score', 'Rank', 'Time', 'Name', 'Streak', 'Best', 'Team', 'Points', 'Place',
-    'Map', 'Mode', 'Round', 'Tags', 'Lives', 'Time left', 'Wins', 'Losses', 'Ping',
+    'Map', 'Mode', 'Round', 'Tags', 'Time left', 'Wins', 'Losses', 'Ping',
     'Player count', 'Objectives', 'Goals', 'Assists', 'Speed', 'Combo', 'Multiplier',
     'Level', 'Badge', 'Streak record', 'Top score', 'Leaderboard position',
     'Personal best', 'Rank points', 'Match time', 'Map name', 'Player names',
@@ -1332,7 +1332,7 @@ const POOLS: Record<string, string[]> = {
   ],
   // Features the devs have put off.
   delayed: [
-    'A new map', 'A new mode', 'A cosmetic', 'Trading', 'Ranked', 'A lobby update',
+    'A new map', 'A new mode', 'A cosmetic', 'Ranked', 'A lobby update',
     'Voice chat', 'Crossplay', 'Mod tools', 'A map editor', 'A season', 'An event',
     'Photo mode', 'A leaderboard', 'A new gadget', 'Hand tracking', 'A remake',
     'A collab', 'A battle pass', 'A store update', 'A badge', 'A trail',
@@ -1351,7 +1351,7 @@ const POOLS: Record<string, string[]> = {
   arcade: [
     'Arcade machine', 'Claw machine', 'Ticket', 'Token', 'Prize', 'Neon', 'Screen',
     'Joystick', 'Button', 'Cabinet', 'Pinball', 'Basketball hoop', 'Air hockey',
-    'Skee ball', 'Dance pad', 'Racing seat', 'Prize counter', 'Plush', 'Sticker', 'Coin',
+    'Skee ball', 'Dance pad', 'Racing seat', 'Prize counter', 'Plush', 'Sticker',
     'Pool table', 'Dartboard', 'Foosball', 'Jukebox', 'Vending machine', 'High score',
     'Marquee', 'Carpet', 'Couch', 'Table', 'Lights', 'Prizes',
   ],
@@ -1365,7 +1365,7 @@ const POOLS: Record<string, string[]> = {
   ],
   // Discord servers and group chats.
   space: [
-    'A clan server', 'A fan server', 'A modding server', 'A trading server',
+    'A clan server', 'A fan server', 'A modding server', 'An art server',
     'A creator server', 'A help server', 'A tournament server', 'A map server',
     'A 1v1 server', 'A chill server', 'A public server', 'A private server',
     'A clan chat', 'A friend chat', 'A party chat', 'A trade chat', 'A map chat',
@@ -1461,14 +1461,14 @@ const POOLS: Record<string, string[]> = {
   // Skills a player can learn.
   skillname: [
     'Climbing', 'Jumping', 'Swinging', 'Wall running', 'Wall boosting', 'Bunny hopping',
-    'Ziplining', 'Sliding', 'Tagging', 'Hiding', 'Racing', 'Building', 'Trading',
+    'Ziplining', 'Sliding', 'Tagging', 'Hiding', 'Racing', 'Building',
     'Modding', 'Editing', 'Speedrunning', 'Trick jumps', 'Flips', 'Grabs', 'Landings',
     'Routes', 'Aim', 'Timing', 'Teamwork', 'Callouts', 'Juking', 'Faking', 'Wall jumps',
     'Long jumps', 'Balance', 'Focus',
   ],
   // Features that can come back in an update.
   feature: [
-    'Trading', 'Ranked', 'A new map', 'A new mode', 'Voice chat', 'Crossplay',
+    'Ranked', 'A new map', 'A new mode', 'Voice chat', 'Crossplay',
     'Mod tools', 'A map editor', 'Photo mode', 'A leaderboard', 'A gadget', 'A badge',
     'A trail', 'A shop', 'A season', 'An event', 'A collab', 'Hand tracking',
     'A report system', 'A friend list', 'A party', 'Custom lobbies', 'A tutorial',
@@ -1634,7 +1634,7 @@ const POOLS: Record<string, string[]> = {
     'A new map', 'A new mode', 'A new cosmetic', 'A badge', 'An event', 'An update',
     'A patch', 'A bug fix', 'A gadget', 'A trail', 'A friend', 'A lobby', 'A team',
     'A queue', 'A rank', 'A server', 'Chat', 'Voice chat', 'Music', 'An emote',
-    'A shop', 'A bundle', 'Trading', 'Reporting', 'Moderation', 'A season',
+    'A shop', 'A bundle', 'Reporting', 'Moderation', 'A season',
     'A spawn point', 'The host', 'The timer', 'The rules', 'The score',
     'A map rotation', 'The player count', 'The leaderboard', 'The mic', 'A join code',
     'The mode', 'The map', 'The price', 'A friend request', 'A challenge', 'A reward',
@@ -1658,7 +1658,7 @@ const MATERIAL_THINGS: Record<string, string[]> = {
   metal: [
     'Pipe', 'Ladder', 'Rail', 'Minecart', 'Robot', 'Reactor', 'Chain', 'Gear', 'Bolt',
     'Beam', 'Plate', 'Vent', 'Wire', 'Cable', 'Antenna', 'Lamp post', 'Fence', 'Bucket',
-    'Barrel', 'Safe', 'Anvil', 'Hammer', 'Wrench', 'Sword', 'Shield', 'Helmet', 'Coin',
+    'Barrel', 'Safe', 'Anvil', 'Hammer', 'Wrench', 'Sword', 'Shield', 'Helmet',
     'Key', 'Padlock', 'Spring', 'Turbine', 'Nail', 'Screw', 'Railing', 'Door',
   ],
   glass: [
@@ -1695,7 +1695,7 @@ const MATERIAL_THINGS: Record<string, string[]> = {
   ],
   clay: [
     'Pot', 'Vase', 'Brick', 'Tile', 'Statue', 'Bowl', 'Cup', 'Plate', 'Roof tile', 'Pipe',
-    'Planter', 'Figure', 'Coin', 'Doll', 'Mug', 'Saucer', 'Sculpture', 'Wall tile',
+    'Planter', 'Figure', 'Doll', 'Mug', 'Saucer', 'Sculpture', 'Wall tile',
     'Floor tile', 'Ornament', 'Bead', 'Clay block',
   ],
   ice: [
