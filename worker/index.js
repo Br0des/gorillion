@@ -9,7 +9,9 @@ const CLIMB_RESET_HOUR_UTC = 5;
 // origins. Only these origins may read it or add to it.
 const ALLOWED_ORIGINS = new Set([
   'https://gorillion.brodes.net',
+  'http://gorillion.brodes.net',
   'https://br0des.github.io',
+  'http://br0des.github.io',
   'https://gorillion-kckm5t.freebuff.site',
   'https://gorillion-kckm5t-preview.freebuff.site',
   'http://127.0.0.1:5173',
@@ -44,14 +46,22 @@ async function countClimbers(db, day) {
   return Number(row?.total ?? 0);
 }
 
+function originAllowed(request) {
+  const origin = request.headers.get('Origin');
+  if (origin) return ALLOWED_ORIGINS.has(origin);
+  // Same-origin GETs do not send an Origin header; the count is public and
+  // read-only, so a missing Origin is fine for them. Writes stay origin-bound.
+  if (request.method === 'GET') return true;
+  return request.headers.get('Sec-Fetch-Site') === 'same-origin';
+}
+
 async function handleCrowd(request, env) {
   const headers = {
     'Content-Type': 'application/json',
     'Cache-Control': 'no-store',
     ...corsHeaders(request),
   };
-  const origin = request.headers.get('Origin');
-  if (!origin || !ALLOWED_ORIGINS.has(origin)) {
+  if (!originAllowed(request)) {
     return new Response(JSON.stringify({ error: 'origin not allowed' }), { status: 403, headers });
   }
 
@@ -97,6 +107,13 @@ export default {
     }
 
     const response = await env.ASSETS.fetch(request);
+    // A missing hashed asset must 404, not fall back to the HTML shell.
+    if (
+      url.pathname.startsWith('/assets/') &&
+      (response.headers.get('Content-Type') ?? '').includes('text/html')
+    ) {
+      return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain' } });
+    }
     const wantsPage = request.method === 'GET' && !url.pathname.includes('.');
     if (response.status === 404 && wantsPage) {
       const fallback = new URL(request.url);
