@@ -99,7 +99,7 @@ export const extraWorld: Prompt[] = [
   q('x-world-084', 'Name something blunt in a Gorilla Tag map.', 'Rock:m|Stone block:l|Branch:l|Plank:r|Pipe:r|Log:d|Fist:d'),
   q('x-world-085', 'Name something heavy in a Gorilla Tag map.', 'Boulder:m|Reactor core:l|Stone block:l|Minecart:r|Statue:r|Beam:d|Crate:d'),
   q('x-world-086', 'Name something light that floats in Gorilla Tag.', 'Feather:m|Leaf:l|Balloon:l|Paper:r|Cloud:r|Bubble:d|Dust:d'),
-  q('x-world-087', 'Name something fragile in a Gorilla Tag map.', 'Glass:m|Crystal:l|Flower:l|Egg:r|Vase:r|Paper:d|Bubble:d'),
+  q('x-world-087', 'Name something fragile in a Gorilla Tag map.', 'Glass:m|Window:l|Bottle:l|Mirror:l|Crystal:l|Flower:l|Ice:l:thin ice|Leaf:l:leaves|Egg:r|Vase:r|Balloon:r|Light bulb:r|Cup:r|Plate:r|Pot:r|Jar:r|Cardboard:r:cardboard box|Paper:d|Bubble:d'),
   q('x-world-088', 'Name something unbreakable in a Gorilla Tag map.', 'Steel:m|Concrete:l|Diamond:l|Wall:r|Floor:r|Reactor core:d|A vault door:d'),
   q('x-world-089', 'Name something that floats in Gorilla Tag.', 'Boat:m|Balloon:l|Leaf:l|Wood:r|Duck:r|Cloud:d|Bubble:d'),
 

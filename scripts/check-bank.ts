@@ -424,6 +424,51 @@ expectHit('x-world-069', 'sunbeam', 'Sunbeam');
 expectHit('x-world-134', 'limited cosmetic', 'A limited cosmetic');
 expectHit('x-world-136', 'portal', 'A portal');
 expectHit('x-world-095', 'balloon', 'A balloon');
+// Fragile things a player would actually type, plus the material fallback
+// answers that used to sneak in (steel, concrete) and must not score.
+expectHit('x-world-087', 'window', 'Window');
+expectHit('x-world-087', 'bottle', 'Bottle');
+expectHit('x-world-087', 'mirror', 'Mirror');
+expectHit('x-world-087', 'balloon', 'Balloon');
+expectHit('x-world-087', 'light bulb', 'Light bulb');
+expectHit('x-world-087', 'cup', 'Cup');
+expectHit('x-world-087', 'plate', 'Plate');
+expectHit('x-world-087', 'pot', 'Pot');
+expectHit('x-world-087', 'jar', 'Jar');
+expectHit('x-world-087', 'snowflake', 'Snowflake');
+expectHit('x-world-087', 'icicle', 'Icicle');
+expectHit('x-world-087', 'ice', 'Ice');
+expectHit('x-world-087', 'thin ice', 'Ice');
+expectHit('x-world-087', 'leaf', 'Leaf');
+expectHit('x-world-087', 'leaves', 'Leaf');
+expectHit('x-world-087', 'branch', 'Branch');
+expectHit('x-world-087', 'cardboard', 'Cardboard');
+expectHit('x-world-087', 'cardboard box', 'Cardboard');
+expectHit('x-world-087', 'ornament', 'Ornament');
+expectHit('x-world-087', 'eggshell', 'Eggshell');
+expectHit('x-world-087', 'snow globe', 'Snow globe');
+expectHit('x-world-087', 'hourglass', 'Hourglass');
+expectHit('x-world-087', 'candle', 'Candle');
+expectHit('x-world-087', 'lantern', 'Lantern');
+expectHit('x-world-087', 'terrarium', 'Terrarium');
+expectMiss('x-world-087', 'steel');
+expectMiss('x-world-087', 'concrete');
+expectMiss('x-world-087', 'stone');
+expectMiss('x-world-087', 'sand');
+expectMiss('x-world-087', 'wood');
+
+// Every one of this prompt's 40 answers must resolve to itself, so a pool
+// entry shadowed by a curated word cannot sit in the answer list unclaimed.
+{
+  const fragile = PROMPTS.find((prompt) => prompt.id === 'x-world-087');
+  if (!fragile) {
+    fail('missing test prompt x-world-087');
+  } else {
+    for (const entry of commonAnswerEntries(fragile)) {
+      expectHit('x-world-087', entry.label, entry.label);
+    }
+  }
+}
 expectHit('x-world-097', 'bee', 'A bee');
 expectHit('x-world-143', 'time', 'Time');
 expectHit('x-world-142', 'depth', 'Depth');

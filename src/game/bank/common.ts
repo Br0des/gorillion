@@ -1450,6 +1450,14 @@ const POOLS: Record<string, string[]> = {
     'A cave wall', 'A rough floor', 'A rope', 'A net', 'A brush', 'A sponge', 'Sand',
     'Dirt', 'A boulder',
   ],
+  // Things that are fragile. Deliberately not the material pool: steel and
+  // concrete are not answers to "name something fragile".
+  fragile: [
+    'Snowflake', 'Icicle', 'Branch', 'Twig', 'Ornament', 'Lens', 'Screen',
+    'Visor', 'Shell', 'Petal', 'Terrarium', 'Snow globe', 'Hourglass',
+    'Candle', 'Lantern', 'Porcelain', 'Pinata', 'Eggshell', 'Teacup', 'Bowl',
+    'Figurine',
+  ],
   // Tools a lobby uses to moderate.
   modtool: [
     'Report', 'Mute', 'Block', 'Kick', 'Ban', 'Vote kick', 'Lobby settings',
@@ -1983,6 +1991,7 @@ const HEAD_KEYWORDS: Array<[RegExp, string, (readonly Category[])?]> = [
   [/\bskill\b/, 'skillname'],
   [/\bsomething smooth\b/, 'smooth'],
   [/\bsomething rough\b/, 'rough'],
+  [/\bsomething fragile\b/, 'fragile'],
   [/\bkind of lurker\b/, 'role'],
   [/\bkind of place\b/, 'biome'],
   [/\btag effect\b/, 'tageffect'],
@@ -2138,7 +2147,7 @@ const TOPIC_POOLS = new Set([
   'biome', 'tageffect', 'clip', 'badge', 'headsetpart', 'input', 'bug', 'stream', 'goal',
   'challenge', 'physics', 'vrissue', 'badmindset', 'gtplatform', 'delayed', 'danger',
   'arcade', 'group', 'space', 'content', 'bird', 'fish', 'fungus', 'crystal', 'storm',
-  'fog', 'shadow', 'smooth', 'rough', 'modtool', 'skillname', 'feature',
+  'fog', 'shadow', 'smooth', 'rough', 'fragile', 'modtool', 'skillname', 'feature',
 ]);
 
 // "Name a kind of X" / "name a type of X" asks for a member of X's family. The
