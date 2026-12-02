@@ -128,7 +128,7 @@ export const extraWorld: Prompt[] = [
 
   q('x-world-111', 'Name something that makes a map feel alive.', 'Birds:m|Players:l|Music:l|Wind:r|Critters:r|Fireflies:d|Water:d'),
   q('x-world-112', 'Name something that makes a map feel empty.', 'Silence:m|No players:l|Empty lobby:l|Fog:r|Echo:r|Ruins:d|The void:d'),
-  q('x-world-113', 'Name something that makes a map feel old.', 'Ruins:m|Vines:l|Dust:l|Moss:r|Cracked stone:r|Old sign:d|Rust:d'),
+  q('x-world-113', 'Name something that makes a map feel old.', 'Ruins:m|Nostalgia:l|Vines:l|Dust:l|Moss:r|Memories:r|Cracked stone:r|Updates:d|Graphics:d|Old sign:d|Rust:d'),
   q('x-world-114', 'Name something that makes a map feel new.', 'Fresh paint:m|Neon:l|Clean floor:l|Glow:r|Glass:r|New sign:d|Construction:d'),
   q('x-world-115', 'Name something that makes a map feel cozy.', 'Campfire:m|Cabin:l|Lamp:l|Couch:r|Rug:r|Rain:d|Blanket:d'),
   q('x-world-116', 'Name something that makes a map feel creepy.', 'Fog:m|Ghost:l|Darkness:l|Creak:r|Shadow:r|Doll:d|Whisper:d'),
