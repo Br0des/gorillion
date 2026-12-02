@@ -48,11 +48,11 @@ async function countClimbers(db, day) {
 
 function originAllowed(request) {
   const origin = request.headers.get('Origin');
-  if (origin) return ALLOWED_ORIGINS.has(origin);
   // Same-origin GETs do not send an Origin header; the count is public and
-  // read-only, so a missing Origin is fine for them. Writes stay origin-bound.
-  if (request.method === 'GET') return true;
-  return request.headers.get('Sec-Fetch-Site') === 'same-origin';
+  // read-only, so a missing Origin is fine for them. Writes must name an
+  // allowed origin, which browsers always send on same-origin POSTs.
+  if (request.method === 'GET') return !origin || ALLOWED_ORIGINS.has(origin);
+  return Boolean(origin) && ALLOWED_ORIGINS.has(origin);
 }
 
 async function handleCrowd(request, env) {
