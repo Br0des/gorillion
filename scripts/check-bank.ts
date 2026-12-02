@@ -404,6 +404,8 @@ expectHit('x-map-013', 'cosmetic shelves', 'Cosmetic shelves');
 expectHit('x-map-013', 'gorilla os', 'GorillaOS');
 expectHit('x-map-013', 'building mat', 'Building mat');
 expectHit('x-map-013', 'game mode changer', 'Gamemode changer');
+expectHit('x-map-013', 'wind thingy', 'Wind thingy');
+expectHit('x-world-045', 'wind thingy', 'Wind thingy');
 expectMiss('x-move-117', 'sound');
 expectMiss('x-move-063', 'quest 3');
 expectMiss('x-move-064', 'strap');

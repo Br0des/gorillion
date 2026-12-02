@@ -21,7 +21,7 @@ export const extraMaps: Prompt[] = [
   q('x-map-010', 'Name something in the Deep Mines map.', 'Dark:m|Crystal:l|Pit:l|Tracks:r|Elevator:r|Water:d|Echo:d|Lava:g'),
   q('x-map-011', 'Name something in the Proto Mines map.', 'Old rock:m|Minecart:l|Lantern:l|Track:r|Crystal:r|Water:d|Sign:d|Scaffolding:g'),
   q('x-map-012', 'Name something in the Nucleus map.', 'Glowing core:m|Crystal:l|Reactor:l|Pipe:r|Energy:r|Platform:d|Lava:d|Machine:g'),
-  q('x-map-013', 'Name something in the Attic map.', 'Box:m|Dust:m|Cobweb:l|TV:l|Television:l|Fan:l|Computer:l|Maze:l|Building mat:r|Size changer:r|Old toy:r|Window:r|Trunk:r|Leaderboard:r|Cosmetic stand:r|Cosmetic shelves:r|Cosmetic shelf:r|GorillaOS:d|Gamemode changer:d|Lamp:d|Rafters:g'),
+  q('x-map-013', 'Name something in the Attic map.', 'Box:m|Dust:m|Cobweb:l|TV:l|Television:l|Fan:l|Wind thingy:l|Computer:l|Maze:l|Building mat:r|Size changer:r|Old toy:r|Window:r|Trunk:r|Leaderboard:r|Cosmetic stand:r|Cosmetic shelves:r|Cosmetic shelf:r|GorillaOS:d|Gamemode changer:d|Lamp:d|Rafters:g'),
   q('x-map-014', 'Name something in the Ghost Reactor map.', 'Ghost:m|Reactor:m|Pipe:l|Green glow:l|Machine:r|Catwalk:r|Core:d|Warning sign:d'),
   q('x-map-015', 'Name something in the Space map.', 'Star:m|Planet:m|Asteroid:l|Satellite:l|Low gravity:r|Crater:r|Space station:d|Black hole:g'),
   q('x-map-016', 'Name something in the Critters map.', 'Bug:m|Log:m|Leaf:l|Flower:l|Pond:r|Mushroom:r|Rock:d|Net:g'),
