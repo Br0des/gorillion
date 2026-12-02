@@ -1453,10 +1453,9 @@ const POOLS: Record<string, string[]> = {
   // Things that are fragile. Deliberately not the material pool: steel and
   // concrete are not answers to "name something fragile".
   fragile: [
-    'Snowflake', 'Icicle', 'Branch', 'Twig', 'Ornament', 'Lens', 'Screen',
-    'Visor', 'Shell', 'Petal', 'Terrarium', 'Snow globe', 'Hourglass',
-    'Candle', 'Lantern', 'Porcelain', 'Pinata', 'Eggshell', 'Teacup', 'Bowl',
-    'Figurine',
+    'Candle', 'Lantern', 'Snowflake', 'Icicle', 'Branch', 'Twig', 'Ornament',
+    'Shell', 'Petal', 'Teacup', 'Bowl', 'Screen', 'Lens', 'Visor', 'Eggshell',
+    'Porcelain', 'Pinata', 'Figurine', 'Terrarium', 'Snow globe',
   ],
   // Tools a lobby uses to moderate.
   modtool: [
@@ -1991,7 +1990,7 @@ const HEAD_KEYWORDS: Array<[RegExp, string, (readonly Category[])?]> = [
   [/\bskill\b/, 'skillname'],
   [/\bsomething smooth\b/, 'smooth'],
   [/\bsomething rough\b/, 'rough'],
-  [/\bsomething fragile\b/, 'fragile'],
+  [/\bfragile\b/, 'fragile'],
   [/\bkind of lurker\b/, 'role'],
   [/\bkind of place\b/, 'biome'],
   [/\btag effect\b/, 'tageffect'],
